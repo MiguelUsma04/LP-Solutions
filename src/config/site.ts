@@ -34,7 +34,7 @@ export const support = [
   { name: "Plus", detail: "Mejoras y hasta 5 horas", price: 149 },
 ];
 
-export const coaching = { price: 40, minutes: 90 };
+export const coaching = { price: 25, minutes: 60, pack: { sessions: 4, price: 90 } };
 
 export const faqs = [
   { q: "¿Necesito saber de tecnología?", a: "No. Tú explicas cómo trabajas y nosotros nos encargamos de lo técnico." },

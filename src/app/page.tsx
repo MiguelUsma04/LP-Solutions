@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { CellField } from "@/components/CellField";
 import { Tilt } from "@/components/Tilt";
-import { Footer, Header } from "@/components/ui";
-import { coaching, plans } from "@/config/site";
+import { Footer, Header, JsonLd } from "@/components/ui";
+import { coaching, plans, site, siteUrl } from "@/config/site";
 import { pageMeta } from "@/lib/meta";
 import { usd } from "@/lib/utils";
 
@@ -56,8 +56,8 @@ export default function Home() {
                 <span className="mt-auto block">
                   <span className="block text-lg font-semibold text-violet">LP Academy</span>
                   <span className="slim mt-2 block font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.95]">Te enseñamos a hacerlo</span>
-                  <span className="mt-4 block text-lg text-soft">Una sesión individual en línea de {coaching.minutes} minutos, a tu ritmo y con ejemplos de tu día a día. No necesitas experiencia.</span>
-                  <span className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2"><span className="link">Conocer las asesorías</span><b className="font-display text-xl">{usd(coaching.price)} por sesión</b></span>
+                  <span className="mt-4 block text-lg text-soft">Una clase 1 a 1 en línea de {coaching.minutes} minutos para organizar tu comida, tu tiempo o tu plata con IA. No necesitas experiencia.</span>
+                  <span className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2"><span className="link">Conocer las clases</span><b className="font-display text-xl">{usd(coaching.price)} por clase</b></span>
                 </span>
               </Link>
             </Tilt>
@@ -65,6 +65,7 @@ export default function Home() {
         </section>
       </main>
       <Footer current="/" />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: siteUrl, inLanguage: "es" }} />
     </>
   );
 }

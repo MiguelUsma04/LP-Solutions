@@ -16,6 +16,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-419" className={`${display.variable} ${text.variable} ${mono.variable}`} data-scroll-behavior="smooth">
       <body>
+        {/* Quien entra por http:// pasa a la versión segura. Lo ideal es activar además "Always Use HTTPS" en Cloudflare. */}
+        {site.domain && <script dangerouslySetInnerHTML={{ __html: `if(location.protocol==="http:"&&location.hostname==="${site.domain}")location.replace("https:"+location.href.slice(5))` }} />}
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:p-3">Saltar al contenido</a>
         {children}
         <JsonLd data={{

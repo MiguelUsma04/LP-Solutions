@@ -40,7 +40,7 @@ export function Footer({ current, pad = false }: { current: string; pad?: boolea
       <div className="wrap flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between">
         <div>
           <Logo className="text-xl" />
-          <p className="mt-5 max-w-sm text-white/80">Automatizaciones para negocios y asesorías de IA para personas, en español y de forma remota.</p>
+          <p className="mt-5 max-w-sm text-white/80">Automatizaciones para negocios y clases 1 a 1 de IA para personas, en español y de forma remota.</p>
         </div>
         <ul className="flex flex-wrap gap-x-6 font-medium">
           {site.email && <li><a className="link" href={`mailto:${site.email}`}>{site.email}</a></li>}
