@@ -1,25 +1,19 @@
 "use client";
 import { useRef, type ReactNode } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 
 /** Inclina su contenido hacia el cursor. En pantallas táctiles queda quieto. */
 export function Tilt({ children, className = "", max = 9 }: { children: ReactNode; className?: string; max?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const x = useMotionValue(0), y = useMotionValue(0);
-  const o = { stiffness: 170, damping: 17 };
-  const rotateX = useSpring(useTransform(y, (v) => -v * max), o);
-  const rotateY = useSpring(useTransform(x, (v) => v * max), o);
+  const box = useRef<HTMLDivElement>(null);
+  const set = (x: number, y: number) => { if (box.current) box.current.style.transform = x || y ? `rotateX(${-y * max}deg) rotateY(${x * max}deg)` : ""; };
   return (
-    <div className={`[perspective:1100px] ${className}`} ref={ref}
+    <div className={`[perspective:1100px] ${className}`}
       onPointerMove={(e) => {
-        if (reduced || e.pointerType !== "mouse" || !ref.current) return;
-        const r = ref.current.getBoundingClientRect();
-        x.set(((e.clientX - r.left) / r.width) * 2 - 1);
-        y.set(((e.clientY - r.top) / r.height) * 2 - 1);
+        if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        set(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
       }}
-      onPointerLeave={() => { x.set(0); y.set(0); }}>
-      <motion.div className="h-full [transform-style:preserve-3d]" style={{ rotateX, rotateY }}>{children}</motion.div>
+      onPointerLeave={() => set(0, 0)}>
+      <div ref={box} className="h-full transition-transform duration-300 ease-out [transform-style:preserve-3d]">{children}</div>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 
 const examples = [
   {
@@ -27,7 +26,6 @@ const examples = [
 export function PromptCompare() {
   const [i, setI] = useState(0);
   const [clear, setClear] = useState(false);
-  const reduced = useReducedMotion();
   const ex = examples[i];
   const v = clear ? ex.clear : ex.vague;
   return (
@@ -40,11 +38,11 @@ export function PromptCompare() {
       </div>
       <div className="grid lg:grid-cols-2">
         <div className="flex flex-col border-b border-line p-5 md:p-8 lg:border-b-0 lg:border-r">
-          <div role="group" aria-label="Tipo de instrucción" className="grid grid-cols-2 rounded-2xl bg-lilac p-1.5">
+          <div role="group" aria-label="Tipo de instrucción" className="relative grid grid-cols-2 rounded-2xl bg-lilac p-1.5">
+            <span aria-hidden="true" className={`absolute bottom-1.5 left-1.5 top-1.5 w-[calc(50%-0.375rem)] rounded-xl shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.3,1.4,0.5,1)] ${clear ? "translate-x-full bg-linear-to-b from-[#8d55fb] to-[#6328da]" : "bg-ink"}`} />
             {[false, true].map((c) => (
               <button key={String(c)} type="button" aria-pressed={clear === c} onClick={() => setClear(c)}
                 className={`relative min-h-12 rounded-xl font-semibold ${clear === c ? "text-white" : ""}`}>
-                {clear === c && <motion.span layoutId="modo" className={`absolute inset-0 rounded-xl shadow-lg ${c ? "bg-linear-to-b from-[#8d55fb] to-[#6328da]" : "bg-ink"}`} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 36 }} />}
                 <span className="relative">{c ? "Instrucción clara" : "Instrucción vaga"}</span>
               </button>
             ))}
@@ -55,7 +53,7 @@ export function PromptCompare() {
         </div>
         <div className={`p-5 transition-colors duration-500 md:p-8 ${clear ? "bg-lilac" : ""}`} aria-live="polite">
           <p className="text-soft">La IA responde</p>
-          <motion.p key={`${i}${clear}`} initial={reduced ? false : { opacity: 0.3, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 380, damping: 32 }} className="mt-1 min-h-72 whitespace-pre-line">{v.answer}</motion.p>
+          <p key={`${i}${clear}`} className="rise mt-1 min-h-72 whitespace-pre-line">{v.answer}</p>
         </div>
       </div>
       <p className="border-t border-line px-5 py-3 text-[0.95rem] md:px-8">Respuestas de ejemplo, escritas para mostrar la diferencia.</p>

@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { JsonLd } from "@/components/ui";
 import { site, siteUrl } from "@/config/site";
 import "./globals.css";
 
-const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--f-display" });
-const text = Instrument_Sans({ subsets: ["latin"], variable: "--f-text" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono", preload: false });
+// Fuentes recortadas a los caracteres del español y a los grosores que usa el sitio.
+const display = localFont({ src: "../fonts/titulos.woff2", variable: "--f-display", weight: "650 850", declarations: [{ prop: "font-stretch", value: "74% 132%" }] });
+const text = localFont({ src: "../fonts/texto.woff2", variable: "--f-text", weight: "400 700" });
+const mono = localFont({ src: "../fonts/mono.woff2", variable: "--f-mono", weight: "500", preload: false, adjustFontFallback: false });
 
 export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
 export const viewport: Viewport = { themeColor: "#17161d" };
