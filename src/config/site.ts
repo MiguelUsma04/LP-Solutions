@@ -10,8 +10,8 @@ export const site = {
   email: "",
   /** PENDIENTE. Enlace completo del calendario, con https:// */
   calendar: "",
-  /** PENDIENTE. Sin https:// ni barra final. Ejemplo: "midominio.com" */
-  domain: "",
+  /** Sin https:// ni barra final. */
+  domain: "learnwithprompts.com",
   /** PENDIENTE. Usuario sin @ */
   instagram: "",
   /** Actívalo cuando el píxel de Meta o Google Analytics estén instalados. */
