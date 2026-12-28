@@ -8,3 +8,4 @@ next-env.d.ts
 
 # Notas internas: el repositorio es público
 prompt-pagina-web.md
+.wrangler

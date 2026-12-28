@@ -12,7 +12,8 @@ Sitio estático en Next.js, TypeScript, Tailwind CSS y Motion.
 
 Completa en `src/config/site.ts` WhatsApp (indispensable para el formulario), correo, agenda, dominio e Instagram. Revisa también el texto de `src/app/privacidad/page.tsx`: es un borrador pendiente de revisión legal.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
 - Comando de compilación: `npm run build`
-- Carpeta de salida: `out`
+- Comando de publicación: `npx wrangler deploy`
+- `wrangler.jsonc` indica que el sitio está en `out/`.
