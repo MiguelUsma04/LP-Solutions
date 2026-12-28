@@ -1,0 +1,68 @@
+import Link from "next/link";
+import { site } from "@/config/site";
+
+export function Logo({ name = site.name, className = "" }: { name?: string; className?: string }) {
+  return (
+    <span className={`picked inline-block whitespace-nowrap px-2 py-1 font-display font-bold leading-none tracking-tight ${className}`}>
+      {name}
+    </span>
+  );
+}
+
+export function Header({ cta }: { cta?: { href: string; label: string } }) {
+  return (
+    <header className="relative z-30 border-b border-line bg-paper">
+      <div className="wrap flex h-[4.25rem] items-center justify-between gap-3">
+        <Link href="/" aria-label="Learn With Prompts, inicio" className="flex min-h-11 items-center">
+          <Logo className="text-[0.95rem] sm:text-lg" />
+        </Link>
+        <nav aria-label="Principal" className="flex items-center gap-4 text-[0.95rem] font-medium sm:gap-7">
+          <Link className="flex min-h-11 items-center hover:text-brand" href="/empresas">Negocios</Link>
+          <Link className="flex min-h-11 items-center hover:text-brand" href="/aprende">Aprende</Link>
+          {cta && <a href={cta.href} className="btn !hidden !min-h-11 !py-2 md:!inline-flex">{cta.label}</a>}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+const tabs = [
+  { href: "/", label: "Inicio" },
+  { href: "/empresas", label: "LP Solutions" },
+  { href: "/aprende", label: "LP Academy" },
+  { href: "/privacidad", label: "Privacidad" },
+];
+
+/** El pie funciona como las pestañas de un libro de cálculo. */
+export function Footer({ current, pad = false }: { current: string; pad?: boolean }) {
+  return (
+    <footer className={`on-dark bg-graphite text-white ${pad ? "pb-24 lg:pb-0" : ""}`}>
+      <div className="wrap flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between">
+        <div>
+          <Logo className="text-xl" />
+          <p className="mt-5 max-w-sm text-white/80">Automatizaciones para negocios y asesorías de IA para personas, en español y de forma remota.</p>
+        </div>
+        <ul className="flex flex-wrap gap-x-6 font-medium">
+          {site.email && <li><a className="link" href={`mailto:${site.email}`}>{site.email}</a></li>}
+          {site.instagram && <li><a className="link" href={`https://instagram.com/${site.instagram}`}>Instagram</a></li>}
+        </ul>
+      </div>
+      <nav aria-label="Páginas" className="border-t border-white/20">
+        <ul className="wrap grid grid-cols-2 sm:flex">
+          {tabs.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href} aria-current={t.href === current ? "page" : undefined}
+                className={`flex min-h-12 items-center border-r border-white/20 px-5 text-[0.95rem] ${t.href === current ? "border-b-[3px] border-b-violet bg-white/10 font-semibold" : "text-white/80 hover:bg-white/10 hover:text-white"}`}>
+                {t.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </footer>
+  );
+}
+
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}

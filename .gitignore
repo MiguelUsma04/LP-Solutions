@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.claude/settings.local.json
+
+# Notas internas: el repositorio es público
+prompt-pagina-web.md
