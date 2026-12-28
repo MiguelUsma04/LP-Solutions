@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   animate, cubicBezier, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform,
   type MotionValue,
@@ -24,7 +24,7 @@ type Cell = {
   scale?: [number, number];
 };
 
-const YEL = "#ffe98a", PINK = "#ffd9d0", BLUE = "#cfe3f5", LIME = "#dcefb8";
+const YEL = "#ffd75e", PINK = "#ff9d88", BLUE = "#9fd0ff", LIME = "#c9ee7d";
 
 const cells: Cell[] = [
   // Notas sueltas: desaparecen
@@ -70,13 +70,16 @@ function Piece({ cell, i, p }: { cell: Cell; i: number; p: MotionValue<number> }
   const delay = ((i * 7) % cells.length) / cells.length * 0.38;
   const t = useTransform(p, (v) => ease(clamp((v - delay) / 0.62)));
   const turn = ((i % 5) - 2) * 3;
+  const depth = ((i * 13) % 7) * 9;
+  const lean = cell.look === "bar" ? 0 : (((i * 11) % 7) - 3) * 0.9;
   const [sx, sy] = cell.scale ?? [1, 1];
 
   const transform = useTransform(t, (k) => {
     const c = cell.from[0] + (cell.to[0] - cell.from[0]) * k;
     const r = cell.from[1] + (cell.to[1] - cell.from[1]) * k;
     const lift = Math.sin(Math.PI * k);
-    return `translate(${(c / cell.w) * 100}%, ${r * 100}%) rotate(${lift * turn}deg) scale(${1 + (sx - 1) * k}, ${1 + (sy - 1) * k})`;
+    const z = (1 - k) * depth + lift * 130 + k * (cell.look === "bar" ? 26 : cell.look === "kpi" ? 34 : 14);
+    return `translate3d(${(c / cell.w) * 100}%, ${r * 100}%, ${z}px) rotate(${(1 - k) * lean + lift * turn * 3}deg) scale(${1 + (sx - 1) * k}, ${1 + (sy - 1) * k})`;
   });
   const whole = useTransform(t, (k) =>
     cell.look === "junk" ? clamp(1 - k * 1.8) : cell.look === "copy" ? clamp(1 - (k - 0.7) / 0.3) : 1);
@@ -87,9 +90,9 @@ function Piece({ cell, i, p }: { cell: Cell; i: number; p: MotionValue<number> }
   const afterClass = {
     name: "font-sans font-semibold",
     qty: "justify-end pr-[14%] font-mono font-medium",
-    ok: "font-sans text-brand",
+    ok: "font-sans text-violet",
     low: "font-sans font-semibold",
-    kpi: "font-display font-bold !text-[1.45em] tracking-tight !px-0",
+    kpi: "font-display font-extrabold !text-[1.5em] tracking-tight !px-0",
     bar: "", copy: "", junk: "",
   }[cell.look];
 
@@ -99,15 +102,15 @@ function Piece({ cell, i, p }: { cell: Cell; i: number; p: MotionValue<number> }
       style={{ width: `${(cell.w / COLS) * 100}%`, height: `${100 / ROWS}%`, transform, opacity: whole, zIndex: cell.look === "copy" ? 1 : 2 }}
     >
       <motion.span
-        className={`absolute inset-0 flex items-center overflow-hidden whitespace-nowrap border border-line px-[0.5em] font-mono ${error ? "font-medium text-[#a32a10]" : ""}`}
+        className={`absolute inset-0 flex items-center overflow-hidden whitespace-nowrap rounded-[0.35em] px-[0.6em] font-mono text-[#1d1b24] shadow-[0_0.5em_0.9em_-0.3em_rgb(0_0_0/0.6),inset_0_1px_0_rgb(255_255_255/0.6)] ${error ? "font-bold text-[#7d1a04]" : ""}`}
         style={{ opacity: before, background: cell.fill ?? "#fff" }}
       >
         {cell.before}
       </motion.span>
-      {cell.look === "bar" && <motion.span className="absolute inset-0 bg-brand" style={{ opacity: after }} />}
+      {cell.look === "bar" && <motion.span className="absolute inset-0 rounded-t-[0.5em] bg-linear-to-b from-[#c9adff] to-brand" style={{ opacity: after }} />}
       {cell.after && (
         <motion.span className={`absolute inset-0 flex items-center whitespace-nowrap px-[0.7em] ${afterClass}`} style={{ opacity: after }}>
-          {cell.look === "low" ? <span className="bg-coral px-[0.5em] py-[0.15em]">{cell.after}</span> : cell.after}
+          {cell.look === "low" ? <span className="rounded-[0.4em] bg-coral px-[0.6em] py-[0.3em] text-[#1d1b24]">{cell.after}</span> : cell.after}
         </motion.span>
       )}
     </motion.div>
@@ -123,19 +126,19 @@ function Stage({ p }: { p: MotionValue<number> }) {
     <div
       role="img"
       aria-label="Una hoja de Excel desordenada, con errores y filas repetidas, se convierte en un panel con ventas, existencias y alertas. Datos de ejemplo."
-      className="border border-ink/70 bg-sheet text-[clamp(0.62rem,2.75vw,0.95rem)] leading-none lg:text-[clamp(0.7rem,1.08vw,0.98rem)]"
+      className="panel text-ink [transform-style:preserve-3d] text-[clamp(0.62rem,2.75vw,0.95rem)] leading-none lg:text-[clamp(0.7rem,1.08vw,0.98rem)]"
     >
-      <div aria-hidden="true">
-        <div className="relative h-[2.9em] border-b border-line bg-paper">
-          <motion.span style={{ opacity: mess }} className="absolute inset-0 flex items-center truncate px-[1em] font-mono">
+      <div aria-hidden="true" className="[transform-style:preserve-3d]">
+        <div className="relative h-[2.9em] border-b border-line">
+          <motion.span style={{ opacity: mess }} className="absolute inset-0 flex items-center truncate px-[1.2em] font-mono">
             inventario_FINAL_v7_este_si.xlsx
           </motion.span>
-          <motion.span style={{ opacity: order }} className="absolute inset-0 flex items-center justify-between px-[1em] font-semibold">
+          <motion.span style={{ opacity: order }} className="absolute inset-0 flex items-center justify-between px-[1.2em] font-semibold">
             Inventario y ventas <span className="font-normal text-soft">Datos de ejemplo</span>
           </motion.span>
         </div>
-        <div className="p-[1em]">
-          <div className="relative" style={{ aspectRatio: "1.28" }}>
+        <div className="p-[1em] [transform-style:preserve-3d]">
+          <div className="relative [transform-style:preserve-3d]" style={{ aspectRatio: "1.28" }}>
             <motion.div
               className="absolute inset-0 border-b border-r border-line"
               style={{
@@ -152,7 +155,7 @@ function Stage({ p }: { p: MotionValue<number> }) {
               <span className="absolute flex items-center pl-[0.7em]" style={at(0, 5)}>Producto</span>
               <span className="absolute flex items-center" style={at(2.35, 5)}>Existencias</span>
               <span className="absolute flex items-center pl-[0.7em]" style={at(4, 5)}>Estado</span>
-              <span className="absolute left-0 right-0 border-t border-ink/60" style={{ top: `${(4.4 / ROWS) * 100}%`, width: "62%" }} />
+              <span className="absolute left-0 right-0 border-t border-violet/60" style={{ top: `${(4.4 / ROWS) * 100}%`, width: "62%" }} />
               {[6, 7, 8, 9, 10].map((r) => (
                 <span key={r} className="absolute left-0 right-0 border-t border-line" style={{ top: `${(r / ROWS) * 100}%` }} />
               ))}
@@ -169,6 +172,25 @@ function Stage({ p }: { p: MotionValue<number> }) {
  * Computador: la transformación sigue el desplazamiento.
  * Celular: ocurre una vez cuando la hoja entra en pantalla, sin fijarla.
  */
+const Progress = createContext<MotionValue<number> | null>(null);
+
+/** Palabra enredada: sus letras se enderezan a la par que la hoja. */
+export function Tangled({ children }: { children: string }) {
+  const p = useContext(Progress)!;
+  return (
+    <span className="inline-block whitespace-nowrap">
+      <span className="sr-only">{children}</span>
+      <span aria-hidden="true">{[...children].map((ch, i) => <Letter key={i} ch={ch} i={i} p={p} />)}</span>
+    </span>
+  );
+}
+const knots = [[-9, 0.05], [11, -0.09], [-15, 0.1], [8, -0.05], [-7, 0.12], [16, -0.08], [-12, 0.06], [9, -0.1], [0, 0]];
+function Letter({ ch, i, p }: { ch: string; i: number; p: MotionValue<number> }) {
+  const [deg, y] = knots[i % knots.length];
+  const transform = useTransform(p, (v) => { const k = 1 - ease(clamp((v - i * 0.04) / 0.55)); return `translateY(${y * k}em) rotate(${deg * k}deg)`; });
+  return <motion.span className="inline-block" style={{ transform }}>{ch}</motion.span>;
+}
+
 export function MorphHero({ children }: { children: ReactNode }) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -177,6 +199,11 @@ export function MorphHero({ children }: { children: ReactNode }) {
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.6 });
   const [replay, setReplay] = useState(false);
+  const mx = useSpring(0, { stiffness: 90, damping: 18 }), my = useSpring(0, { stiffness: 90, damping: 18 });
+  const pose = useTransform(() => {
+    const k = 1 - p.get();
+    return `rotateX(${6 * k + 3 - my.get() * 7}deg) rotateY(${-15 * k - 4 + mx.get() * 10}deg) rotateZ(${2.5 * k}deg)`;
+  });
 
   useEffect(() => {
     if (reduced) { p.set(1); return; }
@@ -207,14 +234,18 @@ export function MorphHero({ children }: { children: ReactNode }) {
   }, [reduced, p, smooth, scrollYProgress]);
 
   return (
-    <section ref={section} className={`relative border-b border-line ${reduced ? "" : "lg:h-[190vh]"}`}>
+    <Progress.Provider value={p}>
+    <section ref={section} onPointerMove={(e) => {
+      if (reduced || e.pointerType !== "mouse") return;
+      mx.set((e.clientX / window.innerWidth) * 2 - 1); my.set((e.clientY / window.innerHeight) * 2 - 1);
+    }} className={`relative overflow-x-clip bg-[radial-gradient(55rem_42rem_at_78%_24rem,#5a27c4_0%,#33205f_38%,transparent_72%)] ${reduced ? "" : "lg:h-[190vh]"}`}>
       <div className="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:items-center">
-        <div className="wrap grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:items-center lg:gap-14">
+        <div className="wrap grid gap-10 pb-10 pt-28 lg:pb-8 lg:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:items-center lg:gap-14">
           <div>{children}</div>
           <div ref={stage} className="mx-auto w-full lg:max-w-[calc((100vh-10rem)*1.2)]">
-            <Stage p={p} />
+            <div className="[perspective:1300px]"><motion.div className="[transform-style:preserve-3d]" style={{ transform: pose }}><Stage p={p} /></motion.div></div>
             {replay && (
-              <button type="button" className="link mt-2 text-[0.95rem]"
+              <button type="button" className="link mt-6 text-[0.95rem]"
                 onClick={() => { p.set(0); animate(p, 1, { duration: 2.8, delay: 0.5, ease: "linear" }); }}>
                 Ver el cambio otra vez
               </button>
@@ -223,5 +254,6 @@ export function MorphHero({ children }: { children: ReactNode }) {
         </div>
       </div>
     </section>
+    </Progress.Provider>
   );
 }

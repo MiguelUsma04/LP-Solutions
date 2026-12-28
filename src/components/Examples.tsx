@@ -20,7 +20,7 @@ function Inventory() {
     <div>
       <p className="border-b border-line p-4 md:px-6" aria-live="polite">
         {low.length === 0 ? "Todo en orden. Nada por pedir." : (
-          <><span className="mr-2 bg-coral px-2 py-0.5 font-semibold">Por pedir</span>{low.map((x) => x.name).join(", ")}</>
+          <><span className="mr-2 rounded-md bg-coral px-2 py-1 font-semibold">Por pedir</span>{low.map((x) => x.name).join(", ")}</>
         )}
       </p>
       <ul>
@@ -30,9 +30,9 @@ function Inventory() {
             <li key={x.name} className={`grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-line px-4 py-3 transition-colors last:border-0 md:px-6 ${alert ? "bg-blush" : ""}`}>
               <span><b className="font-semibold">{x.name}</b><span className="block text-[0.95rem] text-soft">Avisar con menos de {x.min}</span></span>
               <span className="flex items-center gap-1">
-                <button type="button" className="size-11 border border-ink/40 bg-white text-xl hover:bg-lilac" aria-label={`Vender 1 de ${x.name}`} onClick={() => move(i, -1)}>−</button>
+                <button type="button" className="size-11 rounded-xl bg-white text-xl shadow-[0_0_0_1.5px_#cfc6e2,0_3px_0_#cfc6e2] hover:bg-lilac active:translate-y-0.5" aria-label={`Vender 1 de ${x.name}`} onClick={() => move(i, -1)}>−</button>
                 <motion.span key={x.stock} initial={{ scale: 1.3 }} animate={{ scale: 1 }} transition={snap} className="w-12 text-center font-mono text-xl font-medium">{x.stock}</motion.span>
-                <button type="button" className="size-11 border border-ink/40 bg-white text-xl hover:bg-lilac" aria-label={`Recibir 1 de ${x.name}`} onClick={() => move(i, 1)}>+</button>
+                <button type="button" className="size-11 rounded-xl bg-white text-xl shadow-[0_0_0_1.5px_#cfc6e2,0_3px_0_#cfc6e2] hover:bg-lilac active:translate-y-0.5" aria-label={`Recibir 1 de ${x.name}`} onClick={() => move(i, 1)}>+</button>
               </span>
             </li>
           );
@@ -57,13 +57,13 @@ function Report() {
   return (
     <div className="p-4 md:p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <p aria-live="polite"><span className="text-soft">Ventas de la semana</span><br /><b className="font-display text-4xl font-bold tracking-tight">{usd(total)}</b></p>
+        <p aria-live="polite"><span className="text-soft">Ventas de la semana</span><br /><b className="font-display text-5xl font-extrabold tracking-tight">{usd(total)}</b></p>
         <button type="button" className="btn btn-line" onClick={add}>Registrar una venta</button>
       </div>
       <div className="mt-6 grid h-44 grid-cols-6 items-end gap-2 border-b border-ink/60 md:gap-4">
         {sales.map((v, i) => (
           <div key={days[i]} className="relative h-full">
-            <motion.div className={`absolute inset-0 origin-bottom ${i === best ? "bg-brand" : "bg-[#bfabe9]"}`} initial={false} animate={{ scaleY: v / top }} transition={snap} />
+            <motion.div className={`absolute inset-0 origin-bottom rounded-t-lg ${i === best ? "bg-linear-to-b from-[#a675ff] to-brand" : "bg-[#d3c3f7]"}`} initial={false} animate={{ scaleY: v / top }} transition={snap} />
           </div>
         ))}
       </div>
@@ -108,8 +108,8 @@ function Orders() {
               <span><b className="font-semibold">{o.what}</b><span className="block text-[0.95rem] text-soft">{o.client}</span></span>
               {o.stage < 2 ? (
                 <button type="button" onClick={() => advance(o.id)} aria-label={`Pedido ${o.what}: ${stages[o.stage]}. Pasar a ${stages[o.stage + 1]}`}
-                  className={`min-h-11 px-4 font-medium hover:underline ${o.stage === 0 ? "bg-[#ffe98a]" : "bg-[#cfe3f5]"}`}>{stages[o.stage]} →</button>
-              ) : <span className="flex min-h-11 items-center bg-lilac px-4 font-medium">{stages[2]}</span>}
+                  className={`min-h-11 rounded-xl px-4 font-medium hover:underline ${o.stage === 0 ? "bg-sun" : "bg-[#bfe0ff]"}`}>{stages[o.stage]} →</button>
+              ) : <span className="flex min-h-11 items-center rounded-xl bg-lilac px-4 font-medium">{stages[2]}</span>}
             </motion.li>
           ))}
         </AnimatePresence>
@@ -137,31 +137,31 @@ export function Examples() {
   };
   const { title, text, View } = demos[on];
   return (
-    <section className="border-b border-line">
-      <div className="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+    <section className="overflow-x-clip">
+      <div className="wrap grid gap-10 py-20 md:py-32 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
         <div>
-          <h2 className="t-h2">Úsalo antes de pedirlo.</h2>
+          <h2 className="t-h2"><span className="slim block">Úsalo antes</span>{" "}<span className="wide block">de pedirlo.</span></h2>
           <div className="mt-8 lg:min-h-48">
-            <h3 className="text-2xl">{title}</h3>
+            <h3 className="text-3xl">{title}</h3>
             <p className="mt-3 max-w-md text-soft">{text}</p>
           </div>
         </div>
-        <div>
-          <div className="border border-ink/70 bg-sheet">
+        <div className="lg:[perspective:1600px]"><div className="lg:origin-left lg:transition-transform lg:duration-700 lg:[transform:rotateY(-7deg)_rotateX(2deg)] lg:focus-within:[transform:none] lg:hover:[transform:none]">
+          <div role="tablist" aria-label="Ejemplos" onKeyDown={keys} className="flex px-4">
+            {demos.map((d, i) => (
+              <button key={d.tab} ref={(el) => { refs.current[i] = el; }} role="tab" id={`tab-${i}`} aria-selected={i === on} aria-controls="demo" tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)}
+                className={`min-h-14 flex-1 rounded-t-2xl px-2 font-semibold transition-colors sm:flex-none sm:px-8 ${i === on ? "bg-[#fdfcff] text-[#6a2fe0]" : "text-soft hover:text-ink"}`}>
+                {d.tab}
+              </button>
+            ))}
+          </div>
+          <div className="light panel-light overflow-hidden">
             <p className="border-b border-line bg-paper px-4 py-3 text-[0.95rem] text-soft md:px-6">Ejemplo ilustrativo con datos ficticios</p>
             <div id="demo" role="tabpanel" aria-labelledby={`tab-${on}`} className="lg:min-h-[23rem]">
               <motion.div key={on} initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={snap}><View /></motion.div>
             </div>
           </div>
-          <div role="tablist" aria-label="Ejemplos" onKeyDown={keys} className="flex">
-            {demos.map((d, i) => (
-              <button key={d.tab} ref={(el) => { refs.current[i] = el; }} role="tab" id={`tab-${i}`} aria-selected={i === on} aria-controls="demo" tabIndex={i === on ? 0 : -1} onClick={() => setOn(i)}
-                className={`-mt-px min-h-12 flex-1 border border-line px-2 sm:flex-none sm:px-6 ${i === on ? "border-x-ink/70 border-b-[3px] border-b-brand border-t-sheet bg-sheet font-semibold text-brand" : "text-soft hover:text-ink"}`}>
-                {d.tab}
-              </button>
-            ))}
-          </div>
-        </div>
+        </div></div>
       </div>
     </section>
   );

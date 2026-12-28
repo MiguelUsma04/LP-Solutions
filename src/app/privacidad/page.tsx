@@ -22,10 +22,10 @@ export default function Privacidad() {
   return (
     <>
       <Header />
-      <main id="contenido" className="wrap py-12 md:py-20">
+      <main id="contenido" className="wrap pb-16 pt-32 md:pb-24 md:pt-40">
         <h1 className="t-hero">Privacidad</h1>
         <p className="mt-5 max-w-xl text-lg text-soft">Qué información nos compartes, para qué la usamos y qué puedes pedirnos.</p>
-        <div className="mt-12 border-t border-ink/60">
+        <div className="mt-12 border-t border-line">
           {blocks.map((b) => (
             <section key={b.t} className="grid gap-3 border-b border-line py-7 md:grid-cols-[0.7fr_1.3fr] md:gap-12">
               <h2 className="text-2xl !leading-tight">{b.t}</h2>

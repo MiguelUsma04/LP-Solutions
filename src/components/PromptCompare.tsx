@@ -31,7 +31,7 @@ export function PromptCompare() {
   const ex = examples[i];
   const v = clear ? ex.clear : ex.vague;
   return (
-    <div className="border border-ink/70 bg-sheet">
+    <div className="light panel-light overflow-hidden">
       <div role="group" aria-label="Elige una tarea" className="flex border-b border-line bg-paper">
         {examples.map((e, n) => (
           <button key={e.tab} type="button" aria-pressed={n === i} onClick={() => { setI(n); setClear(false); }}
@@ -40,25 +40,25 @@ export function PromptCompare() {
       </div>
       <div className="grid lg:grid-cols-2">
         <div className="flex flex-col border-b border-line p-5 md:p-8 lg:border-b-0 lg:border-r">
-          <div role="group" aria-label="Tipo de instrucción" className="grid grid-cols-2 border-[1.5px] border-ink">
+          <div role="group" aria-label="Tipo de instrucción" className="grid grid-cols-2 rounded-2xl bg-lilac p-1.5">
             {[false, true].map((c) => (
               <button key={String(c)} type="button" aria-pressed={clear === c} onClick={() => setClear(c)}
-                className={`relative min-h-12 font-semibold ${clear === c ? "text-white" : "hover:bg-lilac"}`}>
-                {clear === c && <motion.span layoutId="modo" className={`absolute inset-0 ${c ? "bg-brand" : "bg-ink"}`} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 36 }} />}
+                className={`relative min-h-12 rounded-xl font-semibold ${clear === c ? "text-white" : ""}`}>
+                {clear === c && <motion.span layoutId="modo" className={`absolute inset-0 rounded-xl shadow-lg ${c ? "bg-linear-to-b from-[#8d55fb] to-[#6328da]" : "bg-ink"}`} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 480, damping: 36 }} />}
                 <span className="relative">{c ? "Instrucción clara" : "Instrucción vaga"}</span>
               </button>
             ))}
           </div>
           <p className="mt-6 text-soft">Tú escribes</p>
-          <p className="mt-1 text-xl font-medium leading-snug lg:min-h-52 md:text-2xl">{v.ask}</p>
+          <p className="mt-1 font-display text-2xl font-bold leading-snug lg:min-h-56 md:text-[1.75rem]">{v.ask}</p>
           <p className="mt-6 lg:mt-auto">{clear ? ex.why : "Le falta contexto, así que la respuesta podría servirle a cualquiera."}</p>
         </div>
-        <div className="p-5 md:p-8" aria-live="polite">
+        <div className={`p-5 transition-colors duration-500 md:p-8 ${clear ? "bg-lilac" : ""}`} aria-live="polite">
           <p className="text-soft">La IA responde</p>
           <motion.p key={`${i}${clear}`} initial={reduced ? false : { opacity: 0.3, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 380, damping: 32 }} className="mt-1 min-h-72 whitespace-pre-line">{v.answer}</motion.p>
         </div>
       </div>
-      <p className="border-t border-line px-5 py-3 text-[0.95rem] text-soft md:px-8">Respuestas de ejemplo, escritas para mostrar la diferencia.</p>
+      <p className="border-t border-line px-5 py-3 text-[0.95rem] md:px-8">Respuestas de ejemplo, escritas para mostrar la diferencia.</p>
     </div>
   );
 }

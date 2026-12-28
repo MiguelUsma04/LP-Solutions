@@ -20,7 +20,7 @@ function Options({ list, value, multiple, onPick }: { list: string[]; value: str
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {list.map((o) => (
-        <label key={o} className={`flex min-h-14 items-center gap-3 border-[1.5px] bg-white px-4 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${value.includes(o) ? "border-brand bg-lilac font-semibold" : "border-[#85858f] hover:border-ink"}`}>
+        <label key={o} className={`flex min-h-14 items-center gap-3 rounded-xl border-2 bg-white px-4 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${value.includes(o) ? "border-brand bg-lilac font-semibold" : "border-[#cfc6e2] hover:border-ink"}`}>
           <input type={multiple ? "checkbox" : "radio"} name="opcion" className="size-5 accent-brand" checked={value.includes(o)} onChange={() => onPick(o)} />
           {o}
         </label>
@@ -96,18 +96,18 @@ export function LeadForm() {
   };
 
   const heading = (t: string) => (
-    <h3 ref={title} tabIndex={-1} id="pregunta" className="text-2xl !outline-none md:text-3xl">{t}</h3>
+    <h3 ref={title} tabIndex={-1} id="pregunta" className="text-3xl !outline-none md:text-4xl">{t}</h3>
   );
 
   if (done) {
     const url = waLink(message());
     return (
-      <div className="picked bg-sheet p-5 md:p-10">
+      <div className="light panel-light p-5 md:p-10">
         {heading(url ? "Falta un paso: envía el mensaje" : "Tu resumen está listo")}
         {url
           ? <p className="mt-3">Abrimos WhatsApp con tu mensaje preparado. Revísalo y envíalo desde ahí para que podamos responderte.</p>
-          : <p className="mt-3 border-l-4 border-coral bg-blush p-3">Vista previa del sitio: aún falta configurar el número de WhatsApp, así que este mensaje no llega a nadie todavía.</p>}
-        <pre className="mt-6 max-h-80 overflow-auto whitespace-pre-wrap break-words border border-line bg-white p-4 font-mono text-[0.9rem]">{message()}</pre>
+          : <p className="mt-3 rounded-xl bg-blush p-3">Vista previa del sitio: aún falta configurar el número de WhatsApp, así que este mensaje no llega a nadie todavía.</p>}
+        <pre className="mt-6 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-white p-4 font-mono text-[0.9rem]">{message()}</pre>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           {url && <a className="btn" href={url} target="_blank" rel="noopener" onClick={() => track("clic_whatsapp")}>Abrir WhatsApp otra vez</a>}
           {site.calendar && <a className="btn btn-line" href={site.calendar} target="_blank" rel="noopener">Elegir fecha y hora</a>}
@@ -144,17 +144,17 @@ export function LeadForm() {
   );
 
   return (
-    <form noValidate onSubmit={submit} className="picked bg-sheet p-5 md:p-10">
+    <form noValidate onSubmit={submit} className="light panel-light p-5 md:p-10">
       <div className="mb-8">
         <p className="text-soft">Paso {step + 1} de {LAST + 1}</p>
         <div aria-hidden="true" className="mt-2 grid grid-cols-5 gap-1">
-          {[0, 1, 2, 3, 4].map((i) => <span key={i} className={`h-2 ${i <= step ? "bg-brand" : "bg-line"}`} />)}
+          {[0, 1, 2, 3, 4].map((i) => <span key={i} className={`h-2.5 rounded-full ${i <= step ? "bg-brand" : "bg-line"}`} />)}
         </div>
       </div>
       <motion.div key={step} role="group" aria-labelledby="pregunta" initial={reduced || !moved.current ? false : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ type: "spring", stiffness: 420, damping: 34 }} className="sm:min-h-64">
         {body}
       </motion.div>
-      <p role="alert" className={error ? "mt-5 border-l-4 border-coral bg-blush p-3 font-medium" : ""}>{error}</p>
+      <p role="alert" className={error ? "mt-5 rounded-xl bg-blush p-3 font-medium" : ""}>{error}</p>
       <div className="mt-8 flex items-center justify-between gap-4">
         {step > 0 ? <button type="button" className="link" onClick={() => { moved.current = true; setError(""); setStep(step - 1); }}>Atrás</button> : <span />}
         <button className="btn">{step < LAST ? "Continuar" : site.whatsapp ? "Preparar mi WhatsApp" : "Ver mi resumen"}</button>
@@ -181,7 +181,7 @@ export function StickyCta() {
     return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
   return (
-    <div inert={!show} className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper p-3 transition duration-200 lg:hidden ${show ? "" : "translate-y-full opacity-0"}`}>
+    <div inert={!show} className={`fixed inset-x-0 bottom-0 z-40 bg-night/90 p-3 pb-4 transition duration-200 lg:hidden ${show ? "" : "translate-y-full opacity-0"}`}>
       <a href="#diagnostico" className="btn w-full">Diagnóstico gratis</a>
     </div>
   );

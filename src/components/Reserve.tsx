@@ -5,7 +5,7 @@ import { track, waLink } from "@/lib/utils";
 export function Reserve() {
   const wa = waLink("Hola, quiero reservar una asesoría personal de IA de 90 minutos (USD 40).");
   if (!wa && !site.calendar)
-    return <p className="border-l-4 border-coral bg-white p-4 text-ink">Vista previa del sitio: aún falta configurar WhatsApp o la agenda para recibir reservas.</p>;
+    return <p className="rounded-xl bg-white p-4 text-[#1d1b24]">Vista previa del sitio: aún falta configurar WhatsApp o la agenda para recibir reservas.</p>;
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
       <a className="btn btn-light" target="_blank" rel="noopener" href={site.calendar || wa!} onClick={() => { if (!site.calendar) track("clic_whatsapp"); }}>Reservar mi asesoría</a>

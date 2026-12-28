@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CellField } from "@/components/CellField";
+import { Tilt } from "@/components/Tilt";
 import { Footer, Header } from "@/components/ui";
 import { coaching, plans } from "@/config/site";
 import { pageMeta } from "@/lib/meta";
@@ -11,50 +13,54 @@ export default function Home() {
     <>
       <Header />
       <main id="contenido">
-        <section className="wrap grid gap-6 pb-10 pt-10 md:pt-16 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
-          <h1 className="t-hero">Menos trabajo repetitivo. Más negocio.</h1>
-          <p className="max-w-lg text-lg text-soft md:text-xl">Automatizamos los procesos que hoy te quitan horas y te enseñamos a usar la IA sin enredos.</p>
-        </section>
-
-        <section aria-label="Elige tu camino" className="border-y border-line">
-          <div className="grid lg:grid-cols-[1.7fr_1fr]">
-            <Link href="/empresas" className="on-dark group relative flex min-h-72 flex-col justify-between gap-8 overflow-hidden bg-brand p-6 text-white transition-colors hover:bg-deep md:min-h-[27rem] md:p-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
-              <span aria-hidden="true" className="absolute right-0 top-0 hidden grid-cols-5 sm:grid opacity-90">
-                {[0, 1, 0, 0, 1, 0, 0, 1, 0, 1].map((on, i) => (
-                  <span key={i} className={`size-12 border-b border-l border-white/25 transition-transform duration-500 md:size-20 ${on ? "bg-white/20 group-hover:translate-y-full" : ""}`} style={{ transitionDelay: `${(i % 5) * 45}ms` }} />
-                ))}
-              </span>
-              <span className="relative text-lg font-medium">LP Solutions</span>
-              <span className="relative">
-                <span className="block font-display text-[clamp(2.4rem,5.5vw,4.75rem)] font-bold leading-none tracking-tight">Tengo un negocio</span>
-                <span className="mt-4 block max-w-md text-lg">Convierte tus hojas de cálculo y tareas manuales en paneles y reportes que trabajan por ti.</span>
-                <span className="btn btn-light mt-7">Ver soluciones para negocios</span>
-              </span>
-            </Link>
-            <Link href="/aprende" className="on-dark group flex min-h-64 flex-col justify-between gap-10 bg-graphite p-6 text-white transition-colors hover:bg-[#3a3a42] md:p-10">
-              <span className="text-lg font-medium">LP Academy</span>
-              <span>
-                <span className="block font-display text-[clamp(2.1rem,3.6vw,3.25rem)] font-bold leading-none tracking-tight">Quiero aprender</span>
-                <span className="mt-4 block max-w-sm text-lg">Asesorías personales para usar la IA en tus propias tareas.</span>
-                <span className="link mt-5 group-hover:decoration-[3px]">Conocer las asesorías</span>
-              </span>
-            </Link>
+        <section className="relative isolate flex min-h-[max(41rem,100svh)] flex-col overflow-hidden bg-[radial-gradient(60rem_40rem_at_72%_78%,#4a22a3_0%,#2a1c4d_42%,transparent_75%)]">
+          <CellField className="absolute inset-0 -z-10 max-lg:top-[38%]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-paper from-25% via-paper/60 via-45% to-transparent to-70% lg:bg-linear-to-r lg:from-paper lg:from-10% lg:via-paper/50 lg:via-45% lg:to-70%" />
+          <div className="wrap pt-28 lg:my-auto lg:pt-24">
+            <h1 className="font-display leading-[0.9] [text-shadow:0_2px_28px_rgb(16_12_28/0.75)]">
+              <span className="slim squeeze block text-[clamp(3.1rem,9.2vw,8.5rem)]">Menos trabajo repetitivo.</span>{" "}
+              <span className="wide expand mt-2 block text-[clamp(1.85rem,7.4vw,7rem)] text-violet">Más negocio.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg md:text-xl">Automatizamos los procesos que hoy te quitan horas y te enseñamos a usar la IA sin enredos.</p>
+            <div className="mt-8 flex flex-col items-start gap-x-7 gap-y-2 sm:flex-row sm:items-center">
+              <Link href="/empresas" className="btn">Tengo un negocio</Link>
+              <Link href="/aprende" className="link">Quiero aprender</Link>
+            </div>
           </div>
         </section>
 
-        <section className="wrap py-16 md:py-24">
-          <h2 className="t-h2 max-w-3xl">Dos formas de recuperar tu tiempo.</h2>
-          <div className="mt-10 border-t border-ink/60 md:mt-14">
-            <div className="grid gap-4 border-b border-line py-8 md:grid-cols-[1fr_1.6fr_auto] md:gap-10">
-              <h3 className="text-2xl">Lo construimos por ti</h3>
-              <p className="max-w-xl text-soft">Reportes automáticos, herramientas conectadas y sistemas pequeños para negocios que hoy dependen de Excel. Empiezas con un diagnóstico gratis de 30 minutos.</p>
-              <p className="font-mono font-medium">Desde {usd(plans[0].price)}</p>
-            </div>
-            <div className="grid gap-4 border-b border-line py-8 md:grid-cols-[1fr_1.6fr_auto] md:gap-10">
-              <h3 className="text-2xl">Te enseñamos a hacerlo</h3>
-              <p className="max-w-xl text-soft">Una sesión individual en línea de {coaching.minutes} minutos, a tu ritmo y con ejemplos de tu día a día. No necesitas experiencia.</p>
-              <p className="font-mono font-medium">{usd(coaching.price)} por sesión</p>
-            </div>
+        <section className="wrap py-20 md:py-32">
+          <h2 className="t-h2"><span className="slim block">Dos formas de</span>{" "}<span className="wide block">recuperar tu tiempo.</span></h2>
+          <div className="mt-12 grid gap-6 md:mt-16 lg:grid-cols-[1.45fr_1fr] lg:gap-8">
+            <Tilt max={5}>
+              <Link href="/empresas" className="panel-violet on-dark group flex h-full flex-col gap-10 overflow-hidden p-7 text-white md:p-11">
+                <span className="flex h-44 items-end gap-2 md:h-60 md:gap-3" aria-hidden="true">
+                  {[26, 44, 35, 58, 49, 72, 64, 100].map((h, i) => (
+                    <span key={i} className={`flex-1 origin-bottom rounded-t-lg transition-transform duration-500 group-hover:scale-y-100 ${i === 7 ? "bg-sun" : "bg-linear-to-b from-white/70 to-white/15"} scale-y-[0.82]`} style={{ height: `${h}%`, transitionDelay: `${i * 35}ms` }} />
+                  ))}
+                </span>
+                <span className="mt-auto block">
+                  <span className="block text-lg font-semibold">LP Solutions</span>
+                  <span className="wide mt-2 block font-display text-[clamp(1.75rem,3.7vw,3.4rem)] leading-none">Lo construimos por ti</span>
+                  <span className="mt-4 block max-w-xl text-lg">Reportes automáticos, herramientas conectadas y sistemas pequeños para negocios que hoy dependen de Excel. Empiezas con un diagnóstico gratis de 30 minutos.</span>
+                  <span className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"><span className="btn btn-light">Ver soluciones</span><b className="font-display text-xl">Desde {usd(plans[0].price)}</b></span>
+                </span>
+              </Link>
+            </Tilt>
+            <Tilt max={6}>
+              <Link href="/aprende" className="panel group flex h-full flex-col gap-10 p-7 md:p-9">
+                <span className="grid content-start gap-3 text-lg md:h-60" aria-hidden="true">
+                  <span className="w-fit max-w-[90%] -rotate-1 self-start rounded-2xl rounded-bl-sm bg-[#3a3648] px-5 py-3 transition-transform duration-500 group-hover:rotate-0">¿Cómo le pido esto a la IA?</span>
+                  <span className="ml-auto w-fit max-w-[90%] rotate-1 rounded-2xl rounded-br-sm bg-linear-to-b from-[#8d55fb] to-[#6328da] px-5 py-3 font-medium text-white transition-transform duration-500 group-hover:rotate-0">Dile para quién es, qué quieres y qué evitar.</span>
+                </span>
+                <span className="mt-auto block">
+                  <span className="block text-lg font-semibold text-violet">LP Academy</span>
+                  <span className="slim mt-2 block font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.95]">Te enseñamos a hacerlo</span>
+                  <span className="mt-4 block text-lg text-soft">Una sesión individual en línea de {coaching.minutes} minutos, a tu ritmo y con ejemplos de tu día a día. No necesitas experiencia.</span>
+                  <span className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2"><span className="link">Conocer las asesorías</span><b className="font-display text-xl">{usd(coaching.price)} por sesión</b></span>
+                </span>
+              </Link>
+            </Tilt>
           </div>
         </section>
       </main>

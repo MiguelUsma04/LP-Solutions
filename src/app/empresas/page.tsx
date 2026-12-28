@@ -1,7 +1,8 @@
 import { CalcProvider, Calculator } from "@/components/Calculator";
 import { Examples } from "@/components/Examples";
 import { LeadForm, StickyCta } from "@/components/LeadForm";
-import { MorphHero } from "@/components/SheetMorph";
+import { MorphHero, Tangled } from "@/components/SheetMorph";
+import { Tilt } from "@/components/Tilt";
 import { Footer, Header, JsonLd } from "@/components/ui";
 import { cases, faqs, plans, site, support } from "@/config/site";
 import { pageMeta } from "@/lib/meta";
@@ -15,11 +16,12 @@ const signs = [
   "Alguien pasa horas armando el mismo reporte cada semana.",
   "Si falta la persona que maneja el Excel, todo se detiene.",
 ];
+const notes = ["bg-sun -rotate-2", "bg-[#ff9d88] rotate-1 sm:translate-y-8", "bg-[#9fd0ff] rotate-1", "bg-[#c9ee7d] -rotate-1 sm:translate-y-8"];
 const steps = [
-  { t: "Cuéntanos tu proceso", d: "Una reunión gratis de 30 minutos.", c: "md:col-start-1 bg-lilac" },
-  { t: "Mira un boceto", d: "Si vemos una oportunidad clara, te mostramos cómo podría verse una pantalla.", c: "md:col-start-2 bg-[#c9b8ee]" },
-  { t: "Lo construimos", d: "Alcance, precio y fecha por escrito antes de empezar.", c: "md:col-start-3 bg-brand text-white" },
-  { t: "Lo mantenemos", d: "Soporte mensual opcional.", c: "md:col-start-4 bg-ink text-white" },
+  { t: "Cuéntanos tu proceso", d: "Una reunión gratis de 30 minutos.", c: "md:mt-0 panel" },
+  { t: "Mira un boceto", d: "Si vemos una oportunidad clara, te mostramos cómo podría verse una pantalla.", c: "lg:mt-14 panel" },
+  { t: "Lo construimos", d: "Alcance, precio y fecha por escrito antes de empezar.", c: "lg:mt-28 panel" },
+  { t: "Lo mantenemos", d: "Soporte mensual opcional.", c: "lg:mt-42 panel-violet text-white" },
 ];
 
 export default function Empresas() {
@@ -28,8 +30,8 @@ export default function Empresas() {
       <Header cta={{ href: "#diagnostico", label: "Diagnóstico gratis" }} />
       <main id="contenido">
         <MorphHero>
-          <p className="mb-4 font-semibold text-brand">LP Solutions</p>
-          <h1 className="t-hero">Tu negocio no debería depender de un Excel enredado.</h1>
+          <p className="mb-4 text-lg font-semibold text-violet">LP Solutions</p>
+          <h1 className="t-hero"><span className="slim block">Tu negocio no debería depender de un</span> <span className="wide mt-1 block text-[0.94em] text-violet">Excel <Tangled>enredado.</Tangled></span></h1>
           <p className="mt-5 max-w-xl text-lg text-soft md:text-xl">Convertimos tus hojas de cálculo y tareas manuales en paneles, reportes y sistemas que trabajan por ti.</p>
           <div id="hero-cta" className="mt-7 flex flex-col items-start gap-x-7 gap-y-2 sm:flex-row sm:items-center">
             <a href="#diagnostico" className="btn w-full sm:w-auto">Quiero mi diagnóstico gratis</a>
@@ -37,11 +39,11 @@ export default function Empresas() {
           </div>
         </MorphHero>
 
-        <section className="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-          <h2 className="t-h2 lg:sticky lg:top-10 lg:self-start">¿Te suena conocido?</h2>
-          <ul className="border-l border-t border-line">
-            {signs.map((s) => (
-              <li key={s} className="flag border-b border-r border-line bg-sheet p-6 text-xl font-medium leading-snug transition-colors hover:bg-blush md:px-9 md:py-8 md:text-[1.7rem]">{s}</li>
+        <section className="wrap grid gap-12 py-20 md:py-32 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+          <h2 className="t-h2 lg:sticky lg:top-16 lg:self-start"><span className="slim block">¿Te suena</span>{" "}<span className="wide block">conocido?</span></h2>
+          <ul className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+            {signs.map((s, i) => (
+              <li key={s} className={`flex min-h-52 items-end rounded-2xl p-6 font-display text-[1.65rem] font-bold leading-[1.08] text-[#1d1b24] shadow-[0_30px_50px_-25px_rgb(0_0_0/0.9)] transition-transform duration-300 hover:rotate-0 md:min-h-64 md:p-8 md:text-[2rem] ${notes[i]}`}>{s}</li>
             ))}
           </ul>
         </section>
@@ -49,50 +51,51 @@ export default function Empresas() {
         <Calculator />
         <Examples />
 
-        <section className="border-b border-line bg-sheet">
-          <div className="wrap py-16 md:py-24">
-            <h2 className="t-h2 max-w-2xl">De tu Excel a una solución, en cuatro pasos.</h2>
-            <ol className="mt-10 grid gap-3 md:mt-14 md:grid-cols-4 md:gap-0 md:bg-[linear-gradient(to_right,var(--color-line)_1px,transparent_1px)] md:bg-[length:25%_100%]">
-              {steps.map((s, i) => (
-                <li key={s.t} className={`p-6 ${s.c}`} style={{ gridRow: i + 1 }}>
-                  <h3 className="text-2xl"><span className="mr-2 font-mono text-lg font-medium">{i + 1}.</span>{s.t}</h3>
-                  <p className="mt-2">{s.d}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <section className="wrap pb-20 md:pb-32">
+          <h2 className="t-h2"><span className="slim block">De tu Excel a una solución,</span>{" "}<span className="wide block">en cuatro pasos.</span></h2>
+          <ol className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li key={s.t} className={`flex flex-col self-start p-6 md:min-h-72 md:p-7 ${s.c}`}>
+                <span aria-hidden="true" className={`wide font-display text-7xl leading-none ${i === 3 ? "text-sun" : "text-violet"}`}>{i + 1}</span>
+                <h3 className="mt-8 text-[1.6rem] md:mt-auto md:pt-8">{s.t}</h3>
+                <p className={`mt-2 ${i === 3 ? "" : "text-soft"}`}>{s.d}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section id="precios" className="wrap py-16 md:py-24">
+        <section id="precios" className="wrap pb-20 md:pb-32">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="t-h2">Precios claros, en dólares.</h2>
-            <p className="font-medium">Precios de lanzamiento.</p>
+            <h2 className="t-h2"><span className="slim block">Precios claros,</span>{" "}<span className="wide block">en dólares.</span></h2>
+            <p className="text-lg font-medium">Precios de lanzamiento.</p>
           </div>
-          <div className="mt-10 grid border border-line bg-sheet md:mt-14 lg:grid-cols-[1fr_1.25fr_1fr]">
+          <div className="mt-12 grid gap-6 md:mt-20 lg:grid-cols-[1fr_1.3fr_1fr] lg:items-center">
             {plans.map((p) => (
-              <article key={p.id} className={`flex flex-col p-6 md:p-9 ${p.featured ? "picked z-10 bg-white lg:-my-5 lg:py-14" : ""}`}>
-                <h3 className="text-2xl">{p.name}</h3>
-                <p className="mt-2 text-soft">{p.detail}</p>
-                <p className="mt-8 font-display font-bold leading-none tracking-tight">
-                  <span className="mb-2 block font-sans text-base font-medium tracking-normal">{p.from ? "Desde" : "Precio fijo"}</span>
-                  <span className={p.featured ? "text-6xl text-brand md:text-7xl" : "text-5xl"}><span className="text-[0.42em]">USD </span>{p.price}</span>
-                </p>
-                <a href="#diagnostico" className={`mt-8 ${p.featured ? "btn" : "link self-start"}`}>{p.featured ? "Empezar con el diagnóstico" : "Consultar mi caso"}</a>
-              </article>
+              <Tilt key={p.id} max={7}>
+                <article className={`flex h-full flex-col p-7 md:p-9 ${p.featured ? "panel-violet on-dark text-white lg:py-14" : "panel"}`}>
+                  <h3 className="text-3xl">{p.name}</h3>
+                  <p className={`mt-2 text-lg ${p.featured ? "" : "text-soft"}`}>{p.detail}</p>
+                  <p className="mt-10 font-display leading-none">
+                    <span className="mb-2 block font-sans text-base font-medium">{p.from ? "Desde" : "Precio fijo"}</span>
+                    <span className={`wide ${p.featured ? "text-[clamp(4.5rem,8vw,7rem)] [text-shadow:0_0.045em_0_#2f0d7c]" : "text-6xl"}`}><span className="text-[0.3em] tracking-normal">USD </span>{p.price}</span>
+                  </p>
+                  <a href="#diagnostico" className={`mt-9 ${p.featured ? "btn btn-light" : "link self-start"}`}>{p.featured ? "Empezar con el diagnóstico" : "Consultar mi caso"}</a>
+                </article>
+              </Tilt>
             ))}
           </div>
           <div className="mt-16 grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
             <div><h3 className="text-2xl">Soporte mensual</h3><p className="mt-2 text-soft">Opcional, cuando tu solución ya está funcionando.</p></div>
-            <dl className="border-t border-ink/60">
+            <dl className="border-t border-line">
               {support.map((s) => (
                 <div key={s.name} className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 border-b border-line py-4">
                   <dt><b className="font-semibold">{s.name}</b><span className="block text-soft">{s.detail}</span></dt>
-                  <dd className="font-mono font-medium">{usd(s.price)} al mes</dd>
+                  <dd className="font-display text-xl font-extrabold">{usd(s.price)} al mes</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <p className="mt-10 max-w-3xl border-l-4 border-brand pl-5">Se paga 50% para empezar y 50% al entregar. Los servidores, licencias y consumo de IA se pagan aparte, y te decimos el costo antes de empezar.</p>
+          <p className="mt-10 panel max-w-3xl p-6">Se paga 50% para empezar y 50% al entregar. Los servidores, licencias y consumo de IA se pagan aparte, y te decimos el costo antes de empezar.</p>
         </section>
 
         {cases.length > 0 && (
@@ -104,13 +107,13 @@ export default function Empresas() {
           </section>
         )}
 
-        <section className="border-t border-line bg-sheet">
-          <div className="wrap grid gap-8 py-16 md:py-24 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-            <h2 className="t-h2">Antes de escribirnos</h2>
-            <div className="border-t border-ink/60">
+        <section>
+          <div className="wrap grid gap-8 pb-20 md:pb-32 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+            <h2 className="t-h2"><span className="slim block">Antes de</span>{" "}<span className="wide block">escribirnos</span></h2>
+            <div className="border-t border-line">
               {faqs.map((f) => (
                 <details key={f.q} className="group border-b border-line">
-                  <summary className="flex min-h-16 list-none items-center justify-between gap-4 py-3 text-lg font-semibold hover:text-brand [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-16 list-none items-center justify-between gap-4 py-4 text-xl font-semibold hover:text-violet [&::-webkit-details-marker]:hidden">
                     {f.q}<span aria-hidden="true" className="font-mono text-2xl font-normal transition-transform group-open:rotate-45">+</span>
                   </summary>
                   <p className="max-w-xl pb-6">{f.a}</p>
@@ -120,10 +123,10 @@ export default function Empresas() {
           </div>
         </section>
 
-        <section id="diagnostico" className="scroll-mt-0 border-t border-line bg-lilac">
-          <div className="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <section id="diagnostico" className="on-dark px-3 pb-6 md:px-6">
+          <div className="panel-violet mx-auto grid max-w-[92rem] gap-10 px-4 py-14 text-white sm:px-8 md:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-20">
             <div>
-              <h2 className="t-h2">Muéstranos tu Excel más enredado.</h2>
+              <h2 className="t-h2"><span className="slim block">Muéstranos tu Excel</span>{" "}<span className="wide block">más enredado.</span></h2>
               <p className="mt-5 max-w-md text-lg">Te enseñamos cómo se vería automatizado. Responde cinco preguntas y prepara tu diagnóstico gratis de 30 minutos.</p>
               <p className="mt-5 max-w-md">No envíes archivos ni datos de tus clientes. Con que nos cuentes el proceso, basta.</p>
             </div>

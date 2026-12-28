@@ -19,39 +19,44 @@ export default function Aprende() {
     <>
       <Header cta={{ href: "#reservar", label: "Reservar mi asesoría" }} />
       <main id="contenido">
-        <section className="wrap pb-14 pt-10 md:pb-20 md:pt-16">
-          <p className="mb-4 font-semibold text-brand">LP Academy</p>
-          <h1 className="t-hero max-w-5xl">Aprende a usar la IA en cosas que sí haces.</h1>
-          <div className="mt-6 flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-xl text-lg text-soft md:text-xl">Una asesoría personal, a tu ritmo y con tus propias tareas. No necesitas experiencia.</p>
-            <a href="#reservar" className="btn shrink-0">Reservar mi asesoría</a>
+        <section className="bg-[radial-gradient(60rem_38rem_at_80%_10%,#5a27c4_0%,#33205f_40%,transparent_74%)]">
+          <div className="wrap pb-16 pt-28 md:pb-24 md:pt-40">
+            <p className="mb-4 text-lg font-semibold text-violet">LP Academy</p>
+            <h1 className="font-display leading-[0.92]">
+              <span className="slim squeeze block text-[clamp(3.2rem,10vw,9rem)]">Aprende a usar la IA</span>{" "}
+              <span className="wide expand mt-2 block text-[clamp(1.75rem,5.6vw,5.4rem)] text-violet">en cosas que sí haces.</span>
+            </h1>
+            <div className="mt-8 flex flex-col items-start gap-7 md:flex-row md:items-center md:gap-12">
+              <p className="max-w-xl text-lg md:text-xl">Una asesoría personal, a tu ritmo y con tus propias tareas. No necesitas experiencia.</p>
+              <a href="#reservar" className="btn shrink-0">Reservar mi asesoría</a>
+            </div>
           </div>
         </section>
 
-        <section className="border-y border-line bg-lilac">
+        <section>
           <div className="wrap py-14 md:py-20">
-            <h2 className="t-h2 max-w-3xl">La diferencia está en cómo lo pides.</h2>
-            <p className="mb-8 mt-4 max-w-xl text-lg">Elige una tarea y cambia de instrucción vaga a clara.</p>
+            <h2 className="t-h2"><span className="slim block">La diferencia está</span>{" "}<span className="wide block">en cómo lo pides.</span></h2>
+            <p className="mb-9 mt-5 max-w-xl text-lg">Elige una tarea y cambia de instrucción vaga a clara.</p>
             <PromptCompare />
           </div>
         </section>
 
         <section className="wrap py-16 md:py-24">
-          <h2 className="t-h2 max-w-3xl">Trabajamos en lo que tú necesites.</h2>
-          <dl className="mt-10 grid border-l border-t border-line sm:grid-cols-2 md:mt-14">
+          <h2 className="t-h2"><span className="slim block">Trabajamos en lo</span>{" "}<span className="wide block">que tú necesites.</span></h2>
+          <dl className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14">
             {topics.map((x) => (
-              <div key={x.t} className="border-b border-r border-line p-6 transition-colors hover:bg-sheet md:p-9">
-                <dt className="font-display text-2xl font-bold tracking-tight">{x.t}</dt><dd className="mt-2 max-w-md text-soft">{x.d}</dd>
+              <div key={x.t} className="panel p-7 transition-transform duration-300 hover:-translate-y-1.5 md:p-10">
+                <dt className="font-display text-3xl font-extrabold leading-none">{x.t}</dt><dd className="mt-4 max-w-md text-lg text-soft">{x.d}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section id="reservar" className="on-dark bg-brand text-white">
-          <div className="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
+        <section id="reservar" className="on-dark px-3 md:px-6">
+          <div className="panel-violet mx-auto grid max-w-[92rem] gap-10 px-5 py-14 text-white md:px-12 md:py-20 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16 lg:px-20">
             <div>
-              <h2 className="t-h2">Asesoría individual en línea</h2>
-              <p className="mt-6 font-display text-[clamp(4rem,11vw,8rem)] font-bold leading-none tracking-tight"><span className="text-[0.35em]">USD </span>{coaching.price}</p>
+              <h2 className="t-h2"><span className="slim block">Asesoría individual</span>{" "}<span className="wide block">en línea</span></h2>
+              <p className="mt-6 wide font-display text-[clamp(5rem,14vw,12rem)] leading-none text-sun [text-shadow:0_0.04em_0_#2f0d7c]"><span className="text-[0.25em] tracking-normal">USD </span>{coaching.price}</p>
               <p className="mt-3 text-lg">{coaching.minutes} minutos, solo para ti.</p>
             </div>
             <div>

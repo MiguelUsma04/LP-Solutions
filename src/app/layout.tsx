@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Anybody, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { JsonLd } from "@/components/ui";
 import { site, siteUrl } from "@/config/site";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ weight: "700", subsets: ["latin"], variable: "--f-display" });
+const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--f-display" });
 const text = Instrument_Sans({ subsets: ["latin"], variable: "--f-text" });
-const mono = JetBrains_Mono({ display: "optional", subsets: ["latin"], variable: "--f-mono", preload: false });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono", preload: false });
 
 export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
-export const viewport: Viewport = { themeColor: "#f4f4f6" };
+export const viewport: Viewport = { themeColor: "#17161d" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
