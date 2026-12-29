@@ -20,7 +20,10 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, backgroundImage: "linear-gradient(140deg, #8a50fa, #4a1bb0 55%, #17161d)", color: "white", fontFamily: "B" }}>
       <div style={{ display: "flex", alignSelf: "flex-start", position: "relative", border: "4px solid white", padding: "10px 20px", fontSize: 38 }}>
         {brand}
-        <div style={{ position: "absolute", right: -13, bottom: -13, width: 20, height: 20, background: "white", border: "4px solid #7b3ff2" }} />
+        <svg width="46" height="46" viewBox="0 0 100 100" style={{ position: "absolute", right: -28, bottom: -32 }}>
+          <path d="M12 12L92 42L56 56L42 92Z" fill="#7b40ea" stroke="#7b40ea" strokeWidth="30" strokeLinejoin="round" />
+          <path d="M12 12L92 42L56 56L42 92Z" fill="white" stroke="white" strokeWidth="9" strokeLinejoin="round" />
+        </svg>
       </div>
       <div style={{ display: "flex", fontSize: 84, lineHeight: 1.02, letterSpacing: -3, maxWidth: 1000 }}>{title}</div>
     </div>,

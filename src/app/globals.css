@@ -69,7 +69,10 @@
   @keyframes expand { from { transform: scaleX(0.68); } }
 
   .picked { position: relative; box-shadow: 0 0 0 2px var(--color-violet); border-radius: 3px; }
-  .picked::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 11px; height: 11px; border-radius: 2px; background: var(--color-violet); border: 2px solid var(--color-paper); }
+  .pointer { position: absolute; right: -0.72em; bottom: -0.82em; width: 1.3em; height: 1.3em; overflow: visible; stroke-linejoin: round; }
+  .pointer-gap { fill: var(--color-paper); stroke: var(--color-paper); stroke-width: 32; }
+  .on-dark .pointer-gap { fill: var(--color-night); stroke: var(--color-night); }
+  .pointer-fill { fill: var(--color-violet); stroke: var(--color-violet); stroke-width: 9; }
 
   .panel { border-radius: 1.5rem; background: linear-gradient(155deg, #2b2836, #1e1c26 60%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), inset 0 0 0 1px rgb(255 255 255 / 0.05), 0 40px 70px -35px rgb(0 0 0 / 0.85); }
   .panel-violet { border-radius: 1.5rem; background: radial-gradient(120% 130% at 85% 0%, #9a63ff 0%, #7337ea 38%, #4a1bb0 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 45px 90px -35px rgb(104 45 230 / 0.75); }

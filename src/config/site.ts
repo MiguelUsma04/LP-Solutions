@@ -4,8 +4,8 @@
  */
 export const site = {
   name: "Learn With Prompts",
-  /** PENDIENTE. Solo números, con indicativo. Ejemplo: "573001234567" */
-  whatsapp: "",
+  /** Solo números, con indicativo de país (57 = Colombia). */
+  whatsapp: "573052904172",
   /** PENDIENTE */
   email: "",
   /** PENDIENTE. Enlace completo del calendario, con https:// */

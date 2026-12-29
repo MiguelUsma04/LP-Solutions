@@ -5,6 +5,10 @@ export function Logo({ name = site.name, className = "" }: { name?: string; clas
   return (
     <span className={`picked inline-block whitespace-nowrap px-2 py-1 font-display font-extrabold leading-none ${className}`}>
       {name}
+      <svg className="pointer" viewBox="0 0 100 100" aria-hidden="true">
+        <path className="pointer-gap" d="M12 12L92 42L56 56L42 92Z" />
+        <path className="pointer-fill" d="M12 12L92 42L56 56L42 92Z" />
+      </svg>
     </span>
   );
 }
@@ -14,9 +18,9 @@ export function Header({ cta }: { cta?: { href: string; label: string } }) {
     <header className="absolute inset-x-0 top-0 z-30">
       <div className="wrap flex h-[4.25rem] items-center justify-between gap-3">
         <Link href="/" aria-label="Learn With Prompts, inicio" className="flex min-h-11 items-center">
-          <Logo className="text-[0.76rem] min-[400px]:text-[0.9rem] sm:text-lg" />
+          <Logo className="text-[0.64rem] min-[360px]:text-[0.76rem] min-[400px]:text-[0.9rem] sm:text-lg" />
         </Link>
-        <nav aria-label="Principal" className="flex items-center gap-3.5 text-[0.9rem] font-medium sm:gap-7 sm:text-[0.95rem]">
+        <nav aria-label="Principal" className="flex items-center gap-2.5 text-[0.82rem] font-medium min-[360px]:gap-3.5 min-[360px]:text-[0.9rem] sm:gap-7 sm:text-[0.95rem]">
           <Link className="flex min-h-11 items-center hover:text-violet" href="/empresas">Negocios</Link>
           <Link className="flex min-h-11 items-center hover:text-violet" href="/aprende">Aprende</Link>
           {cta && <a href={cta.href} className="btn !hidden !min-h-11 !py-2 md:!inline-flex">{cta.label}</a>}
