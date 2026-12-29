@@ -100,11 +100,11 @@ export function Topics() {
 
 const phases = [
   { m: 10, t: "Eliges qué resolver", d: "Nos cuentas qué quieres organizar o qué te está costando.", c: "bg-[#9fd0ff]", s: "shadow-[0_3px_0_#4d86bd]", cols: 2 },
-  { m: 35, t: "La resolvemos juntos", d: "Tú escribes y nosotros te guiamos, probando hasta que la respuesta sirva.", c: "bg-violet", s: "shadow-[0_3px_0_#6a3fc4]", cols: 7 },
-  { m: 15, t: "La repites tú", d: "Lo haces una vez más por tu cuenta y guardas tus instrucciones.", c: "bg-sun", s: "shadow-[0_3px_0_#a87d0c]", cols: 3 },
+  { m: 55, t: "La resolvemos juntos", d: "Tú escribes y nosotros te guiamos, probando hasta que la respuesta sirva.", c: "bg-violet", s: "shadow-[0_3px_0_#6a3fc4]", cols: 11 },
+  { m: 25, t: "La repites tú", d: "Lo haces una vez más por tu cuenta y guardas tus instrucciones.", c: "bg-sun", s: "shadow-[0_3px_0_#a87d0c]", cols: 5 },
 ];
 
-/** La sesión a escala: 60 cuadros, uno por minuto. */
+/** La primera clase a escala: 90 cuadros, uno por minuto. */
 export function Session() {
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
@@ -116,13 +116,13 @@ export function Session() {
   let before = 0;
   return (
     <div ref={ref} className="mt-12 md:mt-16">
-      <div aria-hidden="true" className="grid grid-cols-[2fr_7fr_3fr] gap-2 sm:gap-4">
+      <div aria-hidden="true" className="grid grid-cols-[2fr_11fr_5fr] gap-2 sm:gap-4">
         {phases.map((p) => {
           const from = before; before += p.m;
           return (
             <div key={p.t} className="grid gap-[3px] sm:gap-1.5" style={{ gridTemplateColumns: `repeat(${p.cols}, 1fr)` }}>
               {Array.from({ length: p.m }, (_, i) => (
-                <span key={i} className={`aspect-square rounded-[3px] sm:aspect-[2/1] transition-[opacity,transform] duration-300 sm:rounded-lg ${p.c} ${p.s} ${seen ? "" : "scale-50 opacity-15"}`} style={{ transitionDelay: `${(from + i) * 24}ms` }} />
+                <span key={i} className={`aspect-square rounded-[3px] sm:aspect-[2/1] transition-[opacity,transform] duration-300 sm:rounded-lg ${p.c} ${p.s} ${seen ? "" : "scale-50 opacity-15"}`} style={{ transitionDelay: `${(from + i) * 16}ms` }} />
               ))}
             </div>
           );

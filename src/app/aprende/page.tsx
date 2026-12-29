@@ -8,7 +8,7 @@ import { coaching, site } from "@/config/site";
 import { pageMeta } from "@/lib/meta";
 import { usd } from "@/lib/utils";
 
-export const metadata = pageMeta("/aprende", "LP Academy | Clases 1 a 1 de IA para tu día a día", `Aprende a usar la inteligencia artificial para organizar tu comida, tu tiempo y tu plata. Clase individual en línea de ${coaching.minutes} minutos por ${usd(coaching.price)}. Desde cero.`, "aprende");
+export const metadata = pageMeta("/aprende", "LP Academy | Clases 1 a 1 de IA para tu día a día", `Aprende a usar la inteligencia artificial para organizar tu comida, tu tiempo y tu plata. Primera clase individual de ${coaching.firstMinutes} minutos por ${usd(coaching.price)}. Desde cero.`, "aprende");
 
 const takeaways = [
   "Algo tuyo, trabajado en la clase: un menú, un horario, un presupuesto.",
@@ -19,7 +19,7 @@ const takeaways = [
 export default function Aprende() {
   return (
     <>
-      <Header cta={{ href: "#reservar", label: "Reservar mi hora" }} />
+      <Header cta={{ href: "#reservar", label: "Reservar mi clase" }} />
       <main id="contenido">
         <section className="overflow-x-clip bg-[radial-gradient(60rem_38rem_at_80%_10%,#5a27c4_0%,#33205f_40%,transparent_74%)]">
           <div className="wrap pb-16 pt-28 md:pb-24 md:pt-40">
@@ -30,7 +30,7 @@ export default function Aprende() {
             </h1>
             <div className="mt-8 flex flex-col items-start gap-7 md:flex-row md:items-center md:gap-12">
               <p className="max-w-xl text-lg md:text-xl">Organiza tu comida, tu tiempo y tu plata con ayuda de la IA. Clases 1 a 1, en vivo y desde cero.</p>
-              <a href="#reservar" className="btn shrink-0">Reservar mi hora</a>
+              <a href="#reservar" className="btn shrink-0">Reservar mi clase</a>
             </div>
           </div>
         </section>
@@ -50,7 +50,7 @@ export default function Aprende() {
         </section>
 
         <section className="wrap pb-20 md:pb-32">
-          <h2 className="t-h2"><span className="slim block">Así se van</span>{" "}<span className="wide block">tus {coaching.minutes} minutos.</span></h2>
+          <h2 className="t-h2"><span className="slim block">Así se van</span>{" "}<span className="wide block">tus primeros {coaching.firstMinutes} minutos.</span></h2>
           <Session />
         </section>
 
@@ -59,8 +59,8 @@ export default function Aprende() {
             <div>
               <h2 className="t-h2"><span className="slim block">Clase individual</span>{" "}<span className="wide block">en línea</span></h2>
               <p className="wide mt-6 font-display text-[clamp(5rem,14vw,12rem)] leading-none text-sun [text-shadow:0_0.04em_0_#2f0d7c]"><span className="text-[0.25em] tracking-normal">USD </span>{coaching.price}</p>
-              <p className="mt-3 text-lg">{coaching.minutes} minutos, solo para ti.</p>
-              <p className="mt-8 w-fit rounded-2xl bg-[#1d0a4d]/55 p-5 text-lg shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]">¿Quieres seguir? <b className="mt-1 block font-display text-2xl font-extrabold">{coaching.pack.sessions} clases en un mes por {usd(coaching.pack.price)}</b></p>
+              <p className="mt-3 text-lg">Tu primera clase dura {coaching.firstMinutes} minutos. Las siguientes, {coaching.minutes}, al mismo precio.</p>
+              <p className="mt-8 w-fit rounded-2xl bg-[#1d0a4d]/55 p-5 text-lg shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]">¿Quieres seguir? <b className="mt-1 block font-display text-2xl font-extrabold">{coaching.pack.sessions} clases en un mes por {usd(coaching.pack.price)}</b><span className="mt-1 block text-base">La primera de {coaching.firstMinutes} minutos y las demás de {coaching.minutes}.</span></p>
             </div>
             <Tilt max={8}>
               <div className="ticket light rotate-2 bg-[#fdfcff] p-7 md:p-10">
@@ -81,14 +81,14 @@ export default function Aprende() {
             <div>
               <h2 className="t-h2"><span className="slim block">¿Nunca has usado la IA?</span>{" "}<span className="wide block text-violet">Empieza aquí.</span></h2>
               <p className="mt-5 max-w-xl text-lg md:text-xl">Trae una sola cosa que quieras organizar. Del resto nos ocupamos en la clase, paso a paso.</p>
-              <a href="#reservar" className="btn mt-7">Reservar mi hora</a>
+              <a href="#reservar" className="btn mt-7">Reservar mi clase</a>
             </div>
           </div>
         </section>
       </main>
       <Footer current="/aprende" />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: "Clase individual de inteligencia artificial", provider: { "@type": "Organization", name: site.name }, offers: [
-        { "@type": "Offer", price: coaching.price, priceCurrency: "USD", description: `Clase en línea de ${coaching.minutes} minutos` },
+        { "@type": "Offer", price: coaching.price, priceCurrency: "USD", description: `Primera clase en línea de ${coaching.firstMinutes} minutos; las siguientes, de ${coaching.minutes}` },
         { "@type": "Offer", price: coaching.pack.price, priceCurrency: "USD", description: `${coaching.pack.sessions} clases en un mes` },
       ] }} />
     </>
