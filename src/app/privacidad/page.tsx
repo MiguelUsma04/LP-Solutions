@@ -13,6 +13,7 @@ const blocks = [
   { t: "Qué datos pedimos", d: "En el formulario de diagnóstico: tu nombre, país, número de WhatsApp, tamaño del negocio, herramientas que usas, rango de inversión y una descripción del proceso que quieres mejorar. Si usas la calculadora, también incluimos su resultado." },
   { t: "Qué pasa cuando terminas el formulario", d: "El sitio prepara un mensaje de WhatsApp con tus respuestas. Nos llega solo si tú lo envías. Esta página no guarda tus respuestas en una base de datos." },
   { t: "Para qué los usamos", d: "Para responderte, preparar el diagnóstico y, si te interesa, hacerte una propuesta. No vendemos tus datos." },
+  { t: "Si grabamos una reunión", d: "Te pedimos permiso antes. La grabación es para que puedas repasar lo que vimos." },
   { t: "Quién más interviene", d: "WhatsApp procesa el mensaje según sus propias políticas. El proveedor de alojamiento puede registrar datos técnicos de la visita, como la dirección IP, por seguridad." },
   { t: "Qué no debes enviarnos", d: "No compartas contraseñas, datos bancarios ni información personal de tus clientes. Para los bocetos usamos datos de ejemplo." },
   { t: "Tus derechos", d: "Puedes pedirnos ver, corregir o borrar los datos que nos hayas enviado." },

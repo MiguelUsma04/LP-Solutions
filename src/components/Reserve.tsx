@@ -2,6 +2,11 @@
 import { coaching, site } from "@/config/site";
 import { track, usd, waLink } from "@/lib/utils";
 
+export function WaButton({ text, children }: { text: string; children: React.ReactNode }) {
+  const wa = waLink(text);
+  return wa && <a className="btn w-full shrink-0 sm:w-auto" target="_blank" rel="noopener" href={wa} onClick={() => track("clic_whatsapp")}>{children}</a>;
+}
+
 export function Reserve() {
   const wa = waLink(`Hola, quiero reservar mi primera clase 1 a 1 de IA de ${coaching.firstMinutes} minutos (${usd(coaching.price)}).`);
   if (!wa && !site.calendar)

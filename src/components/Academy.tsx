@@ -74,16 +74,21 @@ function Card({ t, d, className, children }: { t: string; d: string; className: 
 
 export function Topics() {
   return (
-    <ul className="mt-12 grid gap-5 md:mt-16 lg:grid-cols-12 lg:gap-6">
-      <Card className="panel lg:col-span-5" t="Empezar desde cero" d="Qué es, qué puede hacer por ti y cómo escribirle, sin palabras raras.">
-        <div aria-hidden="true" className="grid gap-3 text-lg">
-          <span className="w-fit max-w-[88%] rotate-1 justify-self-end rounded-2xl rounded-br-sm bg-linear-to-b from-[#8d55fb] to-[#6328da] px-5 py-3 font-medium text-white transition-transform duration-500 group-hover:rotate-0">Nunca he usado esto. ¿Por dónde empiezo?</span>
-          <span className="w-fit max-w-[88%] -rotate-1 rounded-2xl rounded-bl-sm bg-[#3a3648] px-5 py-3 transition-transform duration-500 group-hover:rotate-0">Cuéntame qué quieres organizar.</span>
-          <span className="w-fit max-w-[88%] rotate-1 justify-self-end rounded-2xl rounded-br-sm bg-linear-to-b from-[#8d55fb] to-[#6328da] px-5 py-3 font-medium text-white transition-transform duration-500 group-hover:rotate-0">Mis días. Siento que no me rinden.</span>
-        </div>
-      </Card>
-      <Card className="panel-violet on-dark text-white lg:col-span-7" t="Tu comida" d="Menús con lo que ya tienes en casa y la lista del mercado. Toca los botones y mira cómo mejora el pedido."><Builder /></Card>
-      <Card className="panel lg:col-span-7" t="Tu tiempo, tu plata y tus planes" d="Un horario que sí puedas cumplir, un presupuesto, un viaje. También tu hoja de vida o los correos del trabajo.">
+    <>
+      <ul className="mt-12 grid gap-5 md:mt-16 lg:grid-cols-12 lg:gap-6">
+        <Card className="panel-violet on-dark text-white lg:col-span-7" t="Tu trabajo" d="Correos, informes, propuestas y clases. Traes un caso real y lo resolvemos juntos.">
+          <div aria-hidden="true" className="grid gap-3 text-lg">
+            <span className="w-fit max-w-[88%] rotate-1 justify-self-end rounded-2xl rounded-br-sm bg-white px-5 py-3 font-medium text-[#1d1b24] transition-transform duration-500 group-hover:rotate-0">Tengo que entregar un informe el viernes y no sé por dónde empezar.</span>
+            <span className="w-fit max-w-[88%] -rotate-1 rounded-2xl rounded-bl-sm bg-[#1d0a4d]/60 px-5 py-3 transition-transform duration-500 group-hover:rotate-0">¿Quién lo va a leer y qué necesita decidir?</span>
+            <span className="w-fit max-w-[88%] rotate-1 justify-self-end rounded-2xl rounded-br-sm bg-white px-5 py-3 font-medium text-[#1d1b24] transition-transform duration-500 group-hover:rotate-0">Mi jefe. Si compramos o esperamos.</span>
+          </div>
+        </Card>
+        <Card className="panel lg:col-span-5" t="Usarla con cuidado" d="Qué datos no compartir y cómo revisar lo que te responde."><Redact /></Card>
+      </ul>
+      <p className="mt-14 font-display text-3xl font-extrabold">También te sirve en casa</p>
+      <ul className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
+        <Card className="panel" t="Tu comida" d="Menús con lo que ya tienes en casa y la lista del mercado. Toca los botones y mira cómo mejora el pedido."><Builder /></Card>
+        <Card className="panel" t="Tu tiempo, tu plata y tus planes" d="Un horario que sí puedas cumplir, un presupuesto o un viaje.">
         <div aria-hidden="true" className="relative grid h-60 place-items-center">
           {papers.map((x) => (
             <span key={x.t} className={`col-start-1 row-start-1 flex h-40 w-32 flex-col sm:h-44 sm:w-40 justify-between rounded-xl p-4 text-[#1d1b24] shadow-[0_25px_35px_-15px_rgb(0_0_0/0.85)] transition-transform duration-500 ease-[cubic-bezier(0.2,1.3,0.4,1)] ${x.c} ${x.p}`}>
@@ -92,9 +97,9 @@ export function Topics() {
             </span>
           ))}
         </div>
-      </Card>
-      <Card className="panel lg:col-span-5" t="Usarla con cuidado" d="Qué datos no compartir y cómo revisar lo que te responde."><Redact /></Card>
-    </ul>
+        </Card>
+      </ul>
+    </>
   );
 }
 
@@ -116,11 +121,11 @@ export function Session() {
   let before = 0;
   return (
     <div ref={ref} className="mt-12 md:mt-16">
-      <div aria-hidden="true" className="grid grid-cols-[2fr_11fr_5fr] gap-2 sm:gap-4">
+      <div aria-hidden="true" className="grid grid-cols-[minmax(0,2fr)_minmax(0,11fr)_minmax(0,5fr)] gap-2 sm:gap-4">
         {phases.map((p) => {
           const from = before; before += p.m;
           return (
-            <div key={p.t} className="grid gap-[3px] sm:gap-1.5" style={{ gridTemplateColumns: `repeat(${p.cols}, 1fr)` }}>
+            <div key={p.t} className="grid gap-[3px] sm:gap-1.5" style={{ gridTemplateColumns: `repeat(${p.cols}, minmax(0, 1fr))` }}>
               {Array.from({ length: p.m }, (_, i) => (
                 <span key={i} className={`aspect-square rounded-[3px] sm:aspect-[2/1] transition-[opacity,transform] duration-300 sm:rounded-lg ${p.c} ${p.s} ${seen ? "" : "scale-50 opacity-15"}`} style={{ transitionDelay: `${(from + i) * 16}ms` }} />
               ))}

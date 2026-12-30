@@ -4,22 +4,28 @@ import { useState } from "react";
 
 const examples = [
   {
-    tab: "Un menú",
-    vague: { ask: "Dame un menú para la semana.", answer: "Lunes: ensalada con proteína.\nMartes: pasta.\nMiércoles: pescado con verduras.\nJueves: sopa.\nViernes: comida libre.\n\nRecuerda comer balanceado y tomar agua." },
-    clear: { ask: "Arma los almuerzos de lunes a viernes para 2 personas. Tengo arroz, huevos, pollo y lentejas. No comemos mariscos. Que cada uno tome máximo 40 minutos y dime qué me falta comprar.", answer: "Lunes: pollo salteado con arroz.\nMartes: lentejas guisadas con arroz.\nMiércoles: tortilla de huevo con papa y ensalada.\nJueves: arroz con pollo.\nViernes: lentejas con huevo.\n\nTe falta comprar: papa, tomate, cebolla, zanahoria y lechuga." },
-    why: "Dice para cuántos es, qué hay en casa, qué evitar y cuánto tiempo hay.",
+    tab: "Correos e informes",
+    vague: { ask: "Escribe un correo sobre el retraso.", answer: "Estimado cliente:\n\nLe informamos que se ha presentado un retraso. Lamentamos los inconvenientes ocasionados y agradecemos su comprensión.\n\nQuedamos atentos a cualquier inquietud." },
+    clear: { ask: "Escribe un correo para un cliente. Su pedido llega el viernes y no el miércoles, por un retraso del proveedor. Pide disculpas una sola vez, confirma la nueva fecha y ofrece resolver dudas. Tono amable, máximo 90 palabras.", answer: "Hola, Laura.\n\nTu pedido llegará el viernes y no el miércoles, porque nuestro proveedor tuvo un retraso. Te pido disculpas por el cambio.\n\nLa nueva fecha de entrega es el viernes. Si necesitas ajustar algo o tienes dudas, respóndeme este correo y lo vemos." },
+    why: "Dice a quién va, qué pasó, qué hacer y qué tan largo debe ser.",
   },
   {
-    tab: "Mi semana",
-    vague: { ask: "Hazme un plan para la semana.", answer: "Lunes: planifica tus objetivos.\nMartes: avanza en tus tareas.\nMiércoles: haz ejercicio.\nJueves: revisa pendientes.\nViernes: evalúa tu semana." },
-    clear: { ask: "Organiza mi semana. Trabajo de 8 a 5, tengo libre de 6 a 8 p. m. y quiero estudiar inglés 3 veces y caminar 2. El miércoles no puedo. Dame una tabla simple, con un solo objetivo por día.", answer: "Lunes, 6:00: inglés, vocabulario.\nMartes, 6:00: caminar 40 minutos.\nMiércoles: libre.\nJueves, 6:00: inglés, escuchar.\nViernes, 6:00: caminar 40 minutos.\nSábado, 10:00: inglés, conversación." },
-    why: "Incluye tus horarios, tus límites y el formato que esperas.",
+    tab: "Propuestas de venta",
+    vague: { ask: "Hazme una propuesta de venta.", answer: "Presentamos una solución integral, diseñada para satisfacer todas sus necesidades.\n\nBeneficios:\n1. Calidad garantizada.\n2. Atención personalizada.\n3. Precios competitivos.\n\nContáctenos para más información." },
+    clear: { ask: "Escribe una propuesta corta para una cafetería que necesita mantenimiento de sus 2 máquinas. Ofrezco 1 visita al mes por USD 40, con limpieza y revisión. Los repuestos se cobran aparte. Usa: necesidad, qué incluye, precio y próximo paso. No prometas resultados.", answer: "Necesidad: mantener tus 2 máquinas limpias y revisadas.\n\nIncluye: 1 visita al mes, limpieza y revisión de ambas.\nNo incluye: repuestos.\n\nPrecio: USD 40 al mes.\n\nPróximo paso: elegir el día de la primera visita." },
+    why: "Da el cliente, la oferta, el precio, los límites y el orden.",
   },
   {
-    tab: "Mi plata",
-    vague: { ask: "Ayúdame a ahorrar.", answer: "1. Haz un presupuesto.\n2. Reduce gastos innecesarios.\n3. Ahorra una parte de tus ingresos.\n4. Evita las deudas.\n5. Sé constante." },
-    clear: { ask: "Gano USD 600 al mes. Pago 200 de arriendo, 150 de comida, 40 de transporte y 60 de una deuda. Quiero juntar USD 300 en 6 meses. Dime cuánto apartar y cuánto me queda libre por semana.", answer: "Gastos fijos: USD 450.\nTe quedan: USD 150 al mes.\n\nPara tu meta: aparta USD 50 al mes. En 6 meses son USD 300.\n\nLibre: USD 100 al mes, unos USD 25 por semana.\n\nIdea: separa los 50 el mismo día que te pagan." },
-    why: "Da los números, la meta y el plazo. Así puedes revisar la cuenta.",
+    tab: "Hoja de vida",
+    vague: { ask: "Mejora mi hoja de vida.", answer: "Consejos para tu hoja de vida:\n1. Usa un diseño limpio.\n2. Destaca tus logros.\n3. Incluye palabras clave.\n4. Revisa la ortografía.\n5. Adáptala a cada cargo." },
+    clear: { ask: "Mejora esta parte de mi hoja de vida para un cargo de auxiliar administrativo: “Atendía clientes, archivaba facturas y hacía el pedido de papelería”. Escribe 3 puntos que empiecen con un verbo. No inventes cifras ni experiencia. Dime qué dato me falta agregar.", answer: "1. Atendí las solicitudes de los clientes.\n2. Organicé y archivé las facturas.\n3. Gestioné los pedidos de papelería.\n\nTe falta agregar: el nombre de la empresa, las fechas y los programas que usabas." },
+    why: "Dice el cargo, trae tu experiencia real y prohíbe inventar.",
+  },
+  {
+    tab: "Planear una clase",
+    vague: { ask: "Planea una clase de fracciones.", answer: "Objetivo: comprender las fracciones.\nInicio: saludo y saberes previos.\nDesarrollo: explicación del tema y ejercicios.\nCierre: conclusiones y tarea.\nRecursos: tablero y video." },
+    clear: { ask: "Planea una clase de 45 minutos sobre fracciones para 30 estudiantes de cuarto grado. Solo tengo tablero, hojas y colores. Incluye inicio, actividad en parejas y una pregunta final para saber si entendieron.", answer: "Inicio, 10 minutos: divide un círculo en el tablero y pregunta qué parte está pintada.\n\nActividad, 25 minutos: en parejas, doblan una hoja en 4 partes y colorean 1/4, 2/4 y 3/4.\n\nCierre, 10 minutos: ¿qué es mayor, 1/4 o 3/4? Que cada uno explique por qué." },
+    why: "Da el grado, el tiempo, los materiales y cómo comprobar.",
   },
 ];
 
@@ -30,10 +36,10 @@ export function PromptCompare() {
   const v = clear ? ex.clear : ex.vague;
   return (
     <div className="light panel-light overflow-hidden">
-      <div role="group" aria-label="Elige un ejemplo" className="flex border-b border-line bg-paper">
+      <div role="group" aria-label="Elige un ejemplo" className="grid grid-cols-2 border-b border-line bg-paper sm:flex">
         {examples.map((e, n) => (
           <button key={e.tab} type="button" aria-pressed={n === i} onClick={() => { setI(n); setClear(false); }}
-            className={`min-h-12 flex-1 border-r border-line px-2 text-[0.95rem] last:border-0 sm:flex-none sm:px-6 sm:last:border-r ${n === i ? "bg-sheet font-semibold text-brand" : "text-soft hover:text-ink"}`}>{e.tab}</button>
+            className={`min-h-12 border-line px-2 text-[0.95rem] odd:border-r max-sm:[&:nth-child(-n+2)]:border-b sm:border-r sm:px-5 ${n === i ? "bg-sheet font-semibold text-brand" : "text-soft hover:text-ink"}`}>{e.tab}</button>
         ))}
       </div>
       <div className="grid lg:grid-cols-2">

@@ -12,8 +12,8 @@ export const site = {
   calendar: "",
   /** Sin https:// ni barra final. */
   domain: "learnwithprompts.com",
-  /** PENDIENTE. Usuario sin @ */
-  instagram: "",
+  /** Usuario sin @ */
+  instagram: "learnwithprompts",
   /** Actívalo cuando el píxel de Meta o Google Analytics estén instalados. */
   analytics: false,
 };
@@ -22,6 +22,11 @@ export const site = {
 export const siteUrl = site.domain
   ? `https://${site.domain}`
   : process.env.CF_PAGES_URL || "http://localhost:3000";
+
+/** Quien atiende. La foto va en public/ (por ejemplo "/miguel.jpg"); mientras esté vacía se ve el logo. */
+export const founder = { name: "Miguel Usma", photo: "" };
+
+export const payment = "Tarjeta, transferencia a cuenta Nu o llave. Los precios están en dólares. Si pagas en pesos, usamos la tasa del día del pago.";
 
 export const plans = [
   { id: "arranque", name: "Arranque", detail: "1 Excel o reporte automatizado", price: 150, from: false, featured: false },
@@ -44,7 +49,21 @@ export const faqs = [
   { q: "¿El diagnóstico me compromete a algo?", a: "No. Si no vemos una mejora que valga la pena, te lo decimos." },
   { q: "¿Trabajan con mi país?", a: "Sí, trabajamos de forma remota con negocios de Latinoamérica." },
   { q: "¿Cuánto demora?", a: "Depende del alcance. La fecha queda por escrito antes de empezar." },
+  { q: "¿Quién hace el trabajo?", a: `${founder.name}. Hablas con la misma persona durante todo el proyecto.` },
+  { q: "¿Qué pasa si algo falla después de la entrega?", a: "Lo corregimos. Entregamos la solución probada y funcionando. El tiempo de ajustes sin costo depende del proyecto y queda por escrito en la propuesta, antes de pagar." },
+  { q: "¿Firman un acuerdo de confidencialidad?", a: "Sí, si lo necesitas. Pídelo antes de empezar y lo firmamos." },
 ];
+
+export const academyFaqs = [
+  { q: "¿Quién enseña?", a: `${founder.name}. Crea páginas web, soluciones a medida y agentes de IA para empresas.` },
+  { q: "¿Cómo se paga?", a: `Con tarjeta, transferencia a cuenta Nu o llave. El precio es USD ${coaching.price} por clase o USD ${coaching.pack.price} por ${coaching.pack.sessions} clases en un mes. Si pagas en pesos, usamos la tasa del día del pago.` },
+  { q: "¿Qué necesito para conectarme?", a: "Internet y un computador o un celular con cámara y micrófono. Si es para el trabajo, te recomendamos el computador. Nos vemos por Google Meet." },
+  { q: "¿Qué horarios hay?", a: "De lunes a viernes, desde las 6:00 p. m. Sábados y domingos, según disponibilidad. Todo en hora de Colombia. Acordamos el día y la hora por WhatsApp." },
+  { q: "¿Sirve para personas mayores?", a: "Sí. Vamos paso a paso, sin palabras raras y puedes repetir las preguntas que quieras." },
+];
+
+/** Testimonios reales y con permiso. Mientras la lista esté vacía, la sección no aparece en ninguna página. */
+export const testimonials: { quote: string; name: string; role: string; city: string }[] = [];
 
 /** Casos reales. Mientras la lista esté vacía, la sección no aparece. */
 export const cases: { business: string; country: string; before: string; after: string }[] = [];

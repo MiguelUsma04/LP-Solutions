@@ -8,7 +8,7 @@ export const dynamicParams = false;
 const images: Record<string, { brand: string; title: string }> = {
   "inicio.png": { brand: "Learn With Prompts", title: "Menos trabajo repetitivo. Más negocio." },
   "empresas.png": { brand: "LP Solutions", title: "Tu negocio no debería depender de un Excel enredado." },
-  "aprende.png": { brand: "LP Academy", title: "Aprende a usar la IA en tu día a día." },
+  "aprende.png": { brand: "LP Academy", title: "Aprende a usar la IA para adelantar tu trabajo." },
 };
 
 export const generateStaticParams = () => Object.keys(images).map((file) => ({ file }));

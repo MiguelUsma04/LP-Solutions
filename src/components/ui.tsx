@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/config/site";
+import { site, testimonials } from "@/config/site";
 
 export function Logo({ name = site.name, className = "" }: { name?: string; className?: string }) {
   return (
@@ -64,6 +64,45 @@ export function Footer({ current, pad = false }: { current: string; pad?: boolea
         </ul>
       </nav>
     </footer>
+  );
+}
+
+type Faq = { q: string; a: string };
+
+export function FaqList({ items }: { items: Faq[] }) {
+  return (
+    <div className="border-t border-line">
+      {items.map((f) => (
+        <details key={f.q} className="group border-b border-line">
+          <summary className="flex min-h-16 list-none items-center justify-between gap-4 py-4 text-xl font-semibold hover:text-violet [&::-webkit-details-marker]:hidden">
+            {f.q}<span aria-hidden="true" className="font-mono text-2xl font-normal transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p className="max-w-xl pb-6">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export function FaqJsonLd({ items }: { items: Faq[] }) {
+  return <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />;
+}
+
+/** No se ve nada hasta que haya testimonios reales en site.ts. */
+export function Testimonials() {
+  if (!testimonials.length) return null;
+  return (
+    <section className="wrap pb-20 md:pb-32">
+      <h2 className="t-h2"><span className="slim block">Lo que dicen</span>{" "}<span className="wide block">quienes ya probaron.</span></h2>
+      <ul className="mt-12 grid gap-6 md:grid-cols-2">
+        {testimonials.map((t) => (
+          <li key={t.name + t.quote} className="panel p-7 md:p-9">
+            <blockquote className="text-xl">“{t.quote}”</blockquote>
+            <p className="mt-6"><b className="font-semibold">{t.name}</b><span className="block text-soft">{t.role}, {t.city}</span></p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
