@@ -74,12 +74,12 @@ export default function Home() {
 
         <section className="wrap grid gap-10 pb-20 md:pb-32 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-16">
           {founder.photo
-            ? <img src={founder.photo} alt={founder.name} width={640} height={640} loading="lazy" className="aspect-square w-full max-w-md rounded-3xl object-cover" />
+            ? <img src={founder.photo} alt={`Quien atiende en ${site.name}`} width={640} height={640} loading="lazy" className="aspect-square w-full max-w-md rounded-3xl object-cover" />
             : <div aria-hidden="true" className="on-dark grid h-56 w-full place-items-center rounded-3xl bg-night shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] md:h-80"><Logo className="text-[clamp(1.05rem,5.4vw,1.6rem)] md:text-3xl lg:text-2xl xl:text-3xl" /></div>}
           <div>
             <h2 className="t-h2"><span className="slim block">Tu aliado</span>{" "}<span className="wide block">en tecnología.</span></h2>
             <div className="mt-7 grid max-w-2xl gap-4 text-lg">
-              <p className="md:text-xl">Hola, soy <b className="font-semibold">{founder.name}</b>. Creo y administro páginas web, desarrollo soluciones a medida y hago agentes de IA que ayudan a las empresas a identificar a sus clientes con más interés.</p>
+              <p className="md:text-xl">Hola. Creo y administro páginas web, desarrollo soluciones a medida y hago agentes de IA que ayudan a las empresas a identificar a sus clientes con más interés.</p>
               <p className="md:text-xl">Si quieres aprender, te enseño. Si necesitas algo puntual, te ayudo a hacerlo.</p>
               <p className="text-soft">{site.name} está empezando. Por eso hablas directamente conmigo, desde la primera pregunta hasta la entrega.</p>
             </div>
