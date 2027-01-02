@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres webs de ejemplo | Learn With Prompts</title>
+<meta name="description" content="Restaurante, electrónica y ropa: tres webs de ejemplo que puedes abrir y tocar.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg">
+<style>
+@font-face{font-family:Titulos;src:url(ropa/titulos.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Texto;src:url(restaurante/texto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:#17161d;color:#f6f3fc;font:400 18px/1.5 Texto,system-ui,sans-serif;padding:clamp(20px,3vw,44px);min-height:100svh;display:flex;flex-direction:column;gap:34px}
+h1,h2{font-family:Titulos,Arial,sans-serif;line-height:1;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,84px);font-weight:800;font-stretch:110%;max-width:12em}
+header p{margin-top:16px;color:#cfc6e4}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1}
+main a{position:relative;min-height:440px;border-radius:32px;overflow:hidden;padding:28px;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;background:var(--f)}
+main img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;padding:18px 0;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+main a:hover img{transform:rotate(-4deg) scale(1.05)}
+main h2{font-size:30px;font-weight:700}
+main span{display:block;margin-top:6px}
+:focus-visible{outline:4px solid #ffd75e;outline-offset:3px}
+footer a{color:#bb9dff}
+@media(max-width:860px){main{grid-template-columns:1fr}main a{min-height:350px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Abre una y tócala</h1><p>Tres webs de ejemplo. Los negocios son inventados; la tuya llevaría tus fotos, tus precios y tu WhatsApp.</p></header>
+<main>
+  <a href="/ejemplos/restaurante/" style="--f:#0f4a3b"><h2>Restaurante</h2><img src="restaurante/langostino.webp" alt=""><span>Gira la mesa, escoge platos y reserva.</span></a>
+  <a href="/ejemplos/electronica/" style="--f:#1736e8"><h2>Electrónica</h2><img src="electronica/bocina.webp" alt=""><span>Desarma una bocina en 3D y arma el carrito.</span></a>
+  <a href="/ejemplos/ropa/" style="--f:#a93562"><h2>Ropa</h2><img src="ropa/modelo.webp" alt=""><span>Cambia el color de toda la tienda.</span></a>
+</main>
+<footer><a href="https://learnwithprompts.com/">Quiero una web para mi negocio</a></footer>
+</body>
+</html>

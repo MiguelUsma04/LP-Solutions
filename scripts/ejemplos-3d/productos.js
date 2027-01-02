@@ -1,0 +1,20 @@
+import * as THREE from "three";
+import { preparar } from "./base.js";
+import * as M from "./modelos.js";
+const cv = document.querySelector("canvas");
+const { r, s } = preparar(cv, { preserveDrawingBuffer: true });
+const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 50);
+let actual;
+window.dibujar = (n, w, h) => {
+  if (actual) s.remove(actual);
+  actual = new THREE.Group(); const o = M[n](); actual.add(o);
+  if (n === "bocina") o.rotation.set(0.5, 0.35, -0.35);
+  s.add(actual);
+  const b = new THREE.Box3().setFromObject(actual), c = b.getCenter(new THREE.Vector3()), t = b.getSize(new THREE.Vector3());
+  actual.position.sub(c);
+  cam.aspect = w / h; cam.updateProjectionMatrix();
+  const f = Math.tan(THREE.MathUtils.degToRad(12));
+  cam.position.set(0, 0, Math.max(t.y / 2 / f, t.x / 2 / f / cam.aspect) * 1.06 + t.z / 2);
+  r.setSize(w, h, false); r.render(s, cam);
+  return cv.toDataURL("image/png");
+};
