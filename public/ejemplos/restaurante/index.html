@@ -64,6 +64,27 @@ h1{font-size:clamp(76px,13.2vw,218px);max-width:6.2em;position:relative}
 .rueda img{position:absolute;width:44%;left:28%;top:28%;transform:rotate(var(--a)) translateX(-58%) rotate(calc(var(--a)*-1)) scale(.72);transition:transform .9s;filter:drop-shadow(0 26px 24px #03120fb0)}
 .rueda img.activa{transform:rotate(var(--a)) translateX(-58%) rotate(calc(var(--a)*-1)) scale(1.08)}
 
+.completa{padding:20px clamp(20px,7vw,108px) 120px}
+.completa h2,.llegar h2,.dudas h2{font-size:clamp(50px,6.4vw,104px)}
+.completa>p{max-width:34em;margin-top:18px;color:var(--suave)}
+.grupos{columns:2;column-gap:clamp(36px,7vw,110px);margin-top:54px}
+.grupo{break-inside:avoid;margin-bottom:54px}
+.grupo h3{font-size:38px;color:var(--lima);margin-bottom:10px}
+.grupo ul{list-style:none;padding:0}
+.grupo li{display:grid;grid-template-columns:1fr auto 46px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #24503f}
+.grupo b{font-size:19px;font-weight:600}.grupo p{color:var(--suave);font-size:16px;line-height:1.45}
+.grupo i{font-style:normal;font-size:13.5px;margin-left:10px;padding:2px 10px;border-radius:99px;background:#5b2310;color:#ffc9a3;white-space:nowrap}.grupo i.v{background:#21482a;color:#cdeb8a}
+.grupo li>span{font:750 25px/1 Titulos}
+.grupo button{width:46px;height:46px;border-radius:50%;border:1.5px solid #3c6a5c;background:none;font-size:22px;line-height:1}
+.grupo button:hover{border-color:var(--lima)}.grupo button[aria-pressed=true]{background:var(--lima);border-color:var(--lima);color:#16260a}
+.llegar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);padding:120px clamp(20px,7vw,108px)}
+.llegar dl{display:grid;gap:24px}.llegar dt{font-weight:700;font-size:19px}.llegar dd{margin:4px 0 0;color:var(--suave);max-width:32em}
+.estado{display:inline-block;margin-top:26px;padding:10px 20px;border-radius:99px;background:var(--hoja);font-weight:600}.estado.si{background:var(--lima);color:#16260a}
+.grupos-grandes{margin-top:34px;max-width:25em;color:var(--suave)}
+.dudas{padding:0 clamp(20px,7vw,108px) 90px}
+.dudas>div{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.dudas details{background:var(--hoja);border-radius:22px;padding:20px 24px}
+.dudas summary{cursor:pointer;font-weight:600;font-size:19px}.dudas details p{margin-top:10px;color:var(--suave)}
 .mesa{margin:0 16px;border-radius:var(--r);background:var(--chonta);color:#2b1002;padding:clamp(36px,6vw,92px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,100px)}
 .mesa form{display:grid;gap:26px;margin-top:40px}
 .mesa fieldset{border:0;padding:0}.mesa legend{font-weight:700;margin-bottom:10px}
@@ -100,6 +121,9 @@ footer a{color:var(--coco)}
  .rueda{--base:90deg}
  .mesa{grid-template-columns:1fr;margin:0 10px;position:relative}
  .plato{min-height:270px;margin-top:30px}
+ .completa{padding:80px 20px 50px}.grupos{columns:1;margin-top:36px}.grupo i{margin-left:0;display:table;margin-top:4px}
+ .llegar{grid-template-columns:1fr;padding:80px 20px}.dudas{padding:0 20px 60px}.dudas>div{grid-template-columns:1fr}
+ .panel nav a{padding:9px 12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -108,7 +132,7 @@ footer a{color:var(--coco)}
 <header class="portada">
   <div class="lomo"><a class="marca" href="#">Manglar</a><small>Cocina del Pacífico colombiano</small></div>
   <div class="panel">
-    <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#mesa">Reservas</a></nav>
+    <nav aria-label="Principal"><a href="#completa">Carta</a><a href="#mesa">Reservas</a><a href="#llegar">Cómo llegar</a></nav>
     <div class="muesca arriba"><a class="boton" href="#mesa">Reservar mesa</a></div>
     <div class="flota f2" data-fondo="-26"><img src="limon.webp" alt=""></div>
     <div class="flota f1" data-fondo="20"><img src="langostino.webp" alt="Langostino cocido"></div>
@@ -136,6 +160,8 @@ footer a{color:var(--coco)}
     </div>
   </section>
 
+  <section class="completa" id="completa"><h2>Toda la carta</h2><p>Toca el signo más y el plato queda en el mensaje de tu reserva. Así la cocina sabe qué apartarte.</p><div class="grupos"><div class="grupo"><h3>Para empezar</h3><ul><li><div><b>Aborrajado de maduro</b><p>Plátano maduro relleno de queso costeño, frito al momento.</p></div><span>$18.000</span><button type="button" data-extra="Aborrajado de maduro" aria-pressed="false" aria-label="Agregar Aborrajado de maduro a mi mesa">+</button></li><li><div><b>Empanadas de jaiba</b><i>Pica</i><p>Tres unidades, con ají de la casa.</p></div><span>$24.000</span><button type="button" data-extra="Empanadas de jaiba" aria-pressed="false" aria-label="Agregar Empanadas de jaiba a mi mesa">+</button></li><li><div><b>Caldo de piangua</b><p>Taza pequeña, con leche de coco y cilantro cimarrón.</p></div><span>$22.000</span><button type="button" data-extra="Caldo de piangua" aria-pressed="false" aria-label="Agregar Caldo de piangua a mi mesa">+</button></li></ul></div><div class="grupo"><h3>Del mar</h3><ul><li><div><b>Arroz endiablado</b><i>Pica</i><p>Camarón, calamar y piangua en arroz negro de coco.</p></div><span>$54.000</span><button type="button" data-extra="Arroz endiablado" aria-pressed="false" aria-label="Agregar Arroz endiablado a mi mesa">+</button></li><li><div><b>Tollo ahumado</b><p>Desmechado, con arroz de coco y ensalada de aguacate.</p></div><span>$46.000</span><button type="button" data-extra="Tollo ahumado" aria-pressed="false" aria-label="Agregar Tollo ahumado a mi mesa">+</button></li><li><div><b>Cazuela para dos</b><p>Langostino, pescado, calamar y jaiba. Se comparte.</p></div><span>$96.000</span><button type="button" data-extra="Cazuela para dos" aria-pressed="false" aria-label="Agregar Cazuela para dos a mi mesa">+</button></li></ul></div><div class="grupo"><h3>Sin mar</h3><ul><li><div><b>Encocado de verduras</b><i class="v">Sin carne ni pescado</i><p>Zapallo, yuca y fríjol tierno en salsa de coco.</p></div><span>$36.000</span><button type="button" data-extra="Encocado de verduras" aria-pressed="false" aria-label="Agregar Encocado de verduras a mi mesa">+</button></li><li><div><b>Pollo en hierbas de azotea</b><p>Muslo deshuesado, patacón y suero.</p></div><span>$39.000</span><button type="button" data-extra="Pollo en hierbas de azotea" aria-pressed="false" aria-label="Agregar Pollo en hierbas de azotea a mi mesa">+</button></li></ul></div><div class="grupo"><h3>Para cerrar</h3><ul><li><div><b>Cocada con helado de lulo</b><i class="v">Sin carne ni pescado</i><p>Tibia por dentro, tostada en los bordes.</p></div><span>$19.000</span><button type="button" data-extra="Cocada con helado de lulo" aria-pressed="false" aria-label="Agregar Cocada con helado de lulo a mi mesa">+</button></li><li><div><b>Borojó helado</b><i class="v">Sin carne ni pescado</i><p>Con miel de caña y limón.</p></div><span>$16.000</span><button type="button" data-extra="Borojó helado" aria-pressed="false" aria-label="Agregar Borojó helado a mi mesa">+</button></li><li><div><b>Jugo de chontaduro</b><i class="v">Sin carne ni pescado</i><p>Jarra de medio litro.</p></div><span>$17.000</span><button type="button" data-extra="Jugo de chontaduro" aria-pressed="false" aria-label="Agregar Jugo de chontaduro a mi mesa">+</button></li></ul></div></div></section>
+
   <section class="mesa" id="mesa">
     <div>
       <h2>Tu mesa queda lista en un mensaje</h2>
@@ -153,6 +179,24 @@ footer a{color:var(--coco)}
       <div class="globo local" id="respuesta" hidden></div>
     </div>
   </section>
+
+  <section class="llegar" id="llegar">
+    <div><h2>Llega con hambre</h2><p class="estado" id="estado"></p><p class="grupos-grandes">¿Son más de ocho? Abrimos la terraza para cumpleaños y reuniones, con menú fijo desde $75.000 por persona. Se aparta con cinco días.</p></div>
+    <dl>
+      <div><dt>Dirección</dt><dd>Calle del Ejemplo 12-34, local 1. En la web real va aquí el mapa de tu negocio.</dd></div>
+      <div><dt>Horario</dt><dd>Martes a domingo, de 12:00 m. a 10:00 p. m. La cocina cierra a las 9:15. Los lunes descansamos.</dd></div>
+      <div><dt>Parqueadero</dt><dd>A media cuadra. La primera hora la pagamos nosotros.</dd></div>
+      <div><dt>Formas de pago</dt><dd>Efectivo, tarjeta, transferencia y código QR. El servicio es voluntario.</dd></div>
+    </dl>
+  </section>
+  <section class="dudas"><h2>Antes de venir</h2><div>
+    <details><summary>Tengo una alergia. ¿Qué hago?</summary><p>Escríbelo al reservar y recuérdalo al llegar. Casi todo lleva coco o mariscos, y la cocina comparte aceite y planchas.</p></details>
+    <details><summary>¿Puedo ir sin reserva?</summary><p>Sí. Dejamos diez puestos libres cada turno. Viernes y sábado por la noche la espera suele ser larga.</p></details>
+    <details><summary>¿Reciben mascotas?</summary><p>En la terraza sí, con correa. Hay agua para ellas.</p></details>
+    <details><summary>¿Hay domicilios?</summary><p>De martes a jueves, en un radio de cuatro kilómetros. El pescado frito no lo enviamos porque llega blando.</p></details>
+    <details><summary>¿Qué pasa si no llegó mi pescado?</summary><p>La pesca manda. Si falta una especie, te ofrecemos la del día al mismo precio.</p></details>
+    <details><summary>¿Cuánto me guardan la mesa?</summary><p>Quince minutos. Si vas tarde, avisa por WhatsApp y te esperamos un poco más.</p></details>
+  </div></section>
 </main>
 <footer><p>Web de ejemplo. Manglar, sus platos y sus precios son inventados.</p><p>Hecha por <a href="https://learnwithprompts.com/">Learn With Prompts</a></p></footer>
 
@@ -164,7 +208,7 @@ const platos = [
   { corto: "Pargo", nombre: "Pargo rojo frito", texto: "Entero, con la piel crocante. Patacones pisados dos veces y limón para apretar encima.", precio: 64000 },
   { corto: "Ceviche", nombre: "Ceviche con chontaduro", texto: "Pesca blanca del día, cebolla morada, cilantro y chontaduro maduro. Frío y con buen ácido.", precio: 42000 },
 ];
-const pedido = new Set(); let actual = 0, giro = 0;
+const extras = new Set(); const pedido = new Set(); let actual = 0, giro = 0;
 const movil = matchMedia("(max-width:860px)");
 const grupo = $(".elegir"), imgs = [...document.querySelectorAll(".rueda img")];
 platos.forEach((p, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = p.corto; b.onclick = () => ver(i); grupo.append(b); });
@@ -192,7 +236,7 @@ document.querySelectorAll(".opciones").forEach((o) => o.dataset.lista.split(",")
 const f = $("#reserva");
 function escribir() {
   const d = new FormData(f), n = (d.get("nombre") || "").trim();
-  const lista = [...pedido].map((i) => "• " + platos[i].nombre).join("\n");
+  const lista = [...[...pedido].map((i) => platos[i].nombre), ...extras].map((n) => "• " + n).join("\n");
   $("#mensaje").textContent = `Hola, quiero una mesa para ${d.get("personas")} personas el ${d.get("dia").toLowerCase()} a las ${d.get("hora")}${n ? `\nA nombre de ${n}.` : ""}${lista ? `\n\nNos antoja:\n${lista}` : ""}`;
   $("#respuesta").hidden = true;
 }
@@ -204,6 +248,13 @@ f.addEventListener("submit", (e) => {
   if (movil.matches) $(".chat").scrollIntoView({ block: "center" });
 });
 ver(0);
+document.querySelectorAll("[data-extra]").forEach((b) => b.onclick = () => {
+  const n = b.dataset.extra, puesto = !extras.has(n); puesto ? extras.add(n) : extras.delete(n);
+  b.setAttribute("aria-pressed", puesto); b.textContent = puesto ? "✓" : "+"; escribir();
+});
+{ const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short", hour: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const si = p.weekday !== "Mon" && +p.hour >= 12 && +p.hour < 22;
+  $("#estado").textContent = si ? "Abierto ahora, hasta las 10:00 p. m." : "Cerrado ahora"; $("#estado").classList.toggle("si", si); }
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(pointer:fine)").matches) {
   const capas = [...document.querySelectorAll(".flota")]; let x = 0, y = 0, a = 0, b = 0, vivo = false;

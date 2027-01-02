@@ -67,7 +67,7 @@ h2{font-size:clamp(34px,4.5vw,70px);max-width:12em}
 .filtros{display:flex;gap:8px;flex-wrap:wrap}
 .filtros button{min-height:46px;padding:0 20px;border-radius:99px;background:#fff8;font-weight:500}
 .filtros button[aria-pressed=true]{background:var(--noche);color:#fff}
-.estante{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(450px,auto);gap:16px}
+.estante{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(490px,auto);gap:16px}
 .ficha{position:relative;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--fondo);color:var(--tinta,var(--noche));transition:opacity .3s,filter .3s}
 .ficha.lejos{opacity:.28;filter:saturate(.3)}
 .ficha img{flex:1 1 0;min-height:0;width:100%;margin-bottom:26px;object-fit:contain;filter:drop-shadow(0 26px 20px #0b143745);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
@@ -79,6 +79,19 @@ h2{font-size:clamp(34px,4.5vw,70px);max-width:12em}
 .pie button:hover{background:#22306b}
 .a{grid-column:span 7}.b{grid-column:span 5}.c{grid-column:span 4}.d{grid-column:span 8}
 
+.mas{align-self:flex-start;padding:0;min-height:44px;margin-top:4px;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+.ficha-tecnica{margin:90px 16px 0;border-radius:var(--r);background:var(--azul);color:#fff;padding:clamp(36px,6vw,88px);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px)}
+.ficha-tecnica h2{font-size:clamp(32px,3.9vw,60px)}.ficha-tecnica>div>p{margin-top:20px;color:#dfe6ff;max-width:25em}
+.ficha-tecnica ul{margin:12px 0 0;padding-left:1.1em}.ficha-tecnica h3{font-size:20px;margin-top:38px}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:15px 0;vertical-align:top;border-bottom:1px solid #ffffff4d}th{font-weight:600;width:38%;padding-right:18px}
+.comprar{padding:120px 40px 0}
+.comprar ol{list-style:none;padding:0;margin-top:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,48px);counter-reset:p}
+.comprar li{counter-increment:p}.comprar li::before{content:counter(p);display:block;font:700 76px/1 Titulos;letter-spacing:-.06em;color:var(--naranja);margin-bottom:16px}
+.comprar b{display:block;font-size:20px;margin-bottom:6px}
+.tienda{margin:0 16px;border-radius:var(--r);background:var(--blanco);padding:clamp(30px,5vw,72px);display:grid;grid-template-columns:repeat(3,1fr);gap:30px clamp(24px,4vw,70px)}
+.tienda h2{grid-column:1/-1;font-size:clamp(30px,3.6vw,54px)}.tienda b{display:block;font-size:19px;margin-bottom:4px}
+dialog img.grande{width:100%;height:230px;object-fit:contain}dialog table th,dialog table td{border-color:#c3cee8;padding:12px 0}
+#detalle{overflow:auto}#detalle .boton{flex-shrink:0}
 .ayuda{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,100px);padding:110px 40px}
 details{border-top:2px solid var(--noche);padding:20px 0}details:last-child{border-bottom:2px solid var(--noche)}
 summary{font-weight:700;font-size:20px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -117,6 +130,7 @@ dialog h2{font-size:31px}
  [data-pieza].izq span{left:auto;right:var(--x,34px)}[data-pieza].izq::before{left:auto;right:0}
  .vitrina{padding:80px 10px 10px}.entrada{padding:0 12px 26px}
  .estante{grid-template-columns:1fr;grid-auto-rows:minmax(420px,auto);gap:10px}.ficha{grid-column:auto;padding:22px}
+ .ficha-tecnica{grid-template-columns:1fr;margin:70px 10px 0;padding:38px 22px}.comprar{padding:84px 22px 0}.comprar ol{grid-template-columns:1fr}.comprar li{display:grid;grid-template-columns:64px 1fr}.comprar li::before{grid-row:span 2;font-size:54px}.tienda{grid-template-columns:1fr;margin:0 10px;padding:34px 22px}
  .ayuda{grid-template-columns:1fr;padding:80px 22px}footer{padding:24px 22px 40px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -126,7 +140,7 @@ dialog h2{font-size:31px}
 <header class="portada">
   <div class="panel">
     <canvas id="escena" role="img" aria-label="Bocina en 3D que se abre y muestra sus piezas"></canvas>
-    <div class="cabeza"><a class="marca" href="#">Voltaria</a><a href="#vitrina">Productos</a><a href="#ayuda">Envíos y garantía</a></div>
+    <div class="cabeza"><a class="marca" href="#">Voltaria</a><a href="#vitrina">Productos</a><a href="#ficha">Ficha técnica</a><a href="#comprar">Cómo comprar</a><a href="#ayuda">Ayuda</a></div>
     <div class="titular"><h1>Mírala por dentro antes de comprarla</h1><p>Bocina Trueno 360. Suena 24 horas seguidas y aguanta la lluvia.</p></div>
     <div data-pieza="rejilla" style="--alto:118px"><span>Rejilla lavable</span></div>
     <div data-pieza="parlante" class="baja izq" style="--alto:150px"><span>Parlante de 90 mm</span></div>
@@ -143,19 +157,45 @@ dialog h2{font-size:31px}
   <section class="vitrina" id="vitrina">
     <div class="entrada"><h2>¿Para qué lo necesitas?</h2><div class="filtros" role="group" aria-label="Filtrar por uso"><button type="button" aria-pressed="true" data-uso="">Ver todo</button><button type="button" aria-pressed="false" data-uso="musica">Oír música</button><button type="button" aria-pressed="false" data-uso="trabajo">Trabajar</button><button type="button" aria-pressed="false" data-uso="calle">Andar en la calle</button></div></div>
     <div class="estante">
-      <article class="ficha a" data-usos="trabajo" style="--fondo:#b9caf7"><img src="teclado.webp" alt="Teclado compacto blanco con teclas azules y naranja" loading="lazy"><h3>Teclado Pulso</h3><p>Compacto, con ñ y teclas que no despiertan a nadie.</p><div class="pie"><span class="cifra">$279.000</span><button type="button" data-agregar="teclado">Agregar</button></div></article>
-      <article class="ficha b" data-usos="musica trabajo calle" style="--fondo:#ffd9c7"><img src="audifonos.webp" alt="Audífonos de diadema blancos y azules" loading="lazy"><h3>Audífonos Silencio</h3><p>Bajan el ruido del bus y de la oficina.</p><div class="pie"><span class="cifra">$459.000</span><button type="button" data-agregar="audifonos">Agregar</button></div></article>
-      <article class="ficha c" data-usos="calle" style="--fondo:#f7f9ff"><img src="reloj.webp" alt="Reloj inteligente con correa naranja" loading="lazy"><h3>Reloj Ritmo</h3><p>Pasos, pulso y mensajes en la muñeca.</p><div class="pie"><span class="cifra">$329.000</span><button type="button" data-agregar="reloj">Agregar</button></div></article>
-      <article class="ficha d" data-usos="calle trabajo" style="--fondo:#0b1437;--tinta:#fff"><img src="bateria.webp" alt="Batería portátil azul con cable naranja" loading="lazy"><h3>Batería Reserva</h3><p>Carga un celular casi tres veces y te dice cuánto le queda.</p><div class="pie"><span class="cifra">$149.000</span><button type="button" data-agregar="bateria" style="background:#ff5a1f;color:#210800">Agregar</button></div></article>
+      <article class="ficha a" data-usos="trabajo" style="--fondo:#b9caf7"><img src="teclado.webp" alt="Teclado compacto blanco con teclas azules y naranja" loading="lazy"><h3>Teclado Pulso</h3><p>Compacto, con ñ y teclas que no despiertan a nadie.</p><button class="mas" type="button" data-detalle="teclado">Ver detalles</button><div class="pie"><span class="cifra">$279.000</span><button type="button" data-agregar="teclado">Agregar</button></div></article>
+      <article class="ficha b" data-usos="musica trabajo calle" style="--fondo:#ffd9c7"><img src="audifonos.webp" alt="Audífonos de diadema blancos y azules" loading="lazy"><h3>Audífonos Silencio</h3><p>Bajan el ruido del bus y de la oficina.</p><button class="mas" type="button" data-detalle="audifonos">Ver detalles</button><div class="pie"><span class="cifra">$459.000</span><button type="button" data-agregar="audifonos">Agregar</button></div></article>
+      <article class="ficha c" data-usos="calle" style="--fondo:#f7f9ff"><img src="reloj.webp" alt="Reloj inteligente con correa naranja" loading="lazy"><h3>Reloj Ritmo</h3><p>Pasos, pulso y mensajes en la muñeca.</p><button class="mas" type="button" data-detalle="reloj">Ver detalles</button><div class="pie"><span class="cifra">$329.000</span><button type="button" data-agregar="reloj">Agregar</button></div></article>
+      <article class="ficha d" data-usos="calle trabajo" style="--fondo:#0b1437;--tinta:#fff"><img src="bateria.webp" alt="Batería portátil azul con cable naranja" loading="lazy"><h3>Batería Reserva</h3><p>Carga un celular casi tres veces y te dice cuánto le queda.</p><button class="mas" type="button" data-detalle="bateria">Ver detalles</button><div class="pie"><span class="cifra">$149.000</span><button type="button" data-agregar="bateria" style="background:#ff5a1f;color:#210800">Agregar</button></div></article>
     </div>
   </section>
+  <section class="ficha-tecnica" id="ficha">
+    <div><h2>Trueno 360, pieza por pieza</h2><p>Hecha para arreglarse. La batería, la rejilla y la tela se cambian con un destornillador común.</p>
+      <h3>En la caja</h3><ul><li>Bocina Trueno 360</li><li>Cable USB-C de un metro</li><li>Correa para colgarla</li><li>Destornillador y guía en español</li></ul></div>
+    <table><tbody>
+      <tr><th scope="row">Sonido</th><td>30 W, parlante de 90 mm que suena hacia todos lados</td></tr>
+      <tr><th scope="row">Batería</th><td>24 horas a volumen medio, 11 horas al máximo</td></tr>
+      <tr><th scope="row">Carga</th><td>De cero a lleno en 2 horas y 40 minutos, por USB-C</td></tr>
+      <tr><th scope="row">Conexión</th><td>Bluetooth 5.3, hasta 12 metros. Dos celulares a la vez</td></tr>
+      <tr><th scope="row">Agua</th><td>Protección IPX5. Aguanta lluvia y salpicaduras, no la sumerjas</td></tr>
+      <tr><th scope="row">Tamaño y peso</th><td>20 cm de alto, 10 cm de ancho, 890 gramos</td></tr>
+      <tr><th scope="row">Repuestos</th><td>Batería $62.000, rejilla $18.000, tela $24.000</td></tr>
+    </tbody></table>
+  </section>
+  <section class="comprar" id="comprar"><h2>Del carrito a tu puerta</h2><ol>
+    <li><b>Escoge</b><span>Agrega lo que quieras y revisa el total. Sin crear cuenta.</span></li>
+    <li><b>Confirma por WhatsApp</b><span>Te responde una persona, con existencias y costo del envío.</span></li>
+    <li><b>Paga como puedas</b><span>PSE, tarjeta, transferencia o al recibir.</span></li>
+    <li><b>Recibe y prueba</b><span>Tienes cinco días para devolverlo si no te convence.</span></li>
+  </ol></section>
   <section class="ayuda" id="ayuda">
-    <h2>Compra sin enredos</h2>
+    <h2>Lo que todos preguntan</h2>
     <div>
       <details open><summary>¿Cuánto tarda el envío?</summary><p>Uno o dos días en ciudades principales. De tres a cinco en el resto del país. Te mandamos la guía por WhatsApp.</p></details>
       <details><summary>¿Y si sale malo?</summary><p>Tienes un año de garantía. Lo recogemos en tu casa y te entregamos otro igual.</p></details>
       <details><summary>¿Puedo pagar al recibir?</summary><p>Sí, en compras de hasta $500.000. También recibimos tarjeta, PSE y transferencia.</p></details>
+      <details><summary>¿Cuánto cuesta el envío?</summary><p>$12.000 en ciudades principales. Gratis desde $250.000.</p></details>
+      <details><summary>¿Me ayudan a configurarlo?</summary><p>Sí. Cada producto trae un video corto y, si te enredas, te llamamos.</p></details>
+      <details><summary>¿Reciben equipos viejos?</summary><p>Los recibimos en la tienda para reciclarlos. Te damos 5 % de descuento en la siguiente compra.</p></details>
+      <details><summary>¿Dan factura?</summary><p>Siempre. Llega al correo el mismo día del despacho.</p></details>
     </div>
+  </section>
+  <section class="tienda"><h2>También puedes venir a probarlos</h2>
+    <div><b>Dirección</b>Carrera del Ejemplo 45-67, local 8</div><div><b>Horario</b>Lunes a sábado, 9:00 a. m. a 7:00 p. m.</div><div><b>Servicio técnico</b>Revisión sin costo. Cotizamos antes de abrir el equipo.</div>
   </section>
 </main>
 <footer><p>Web de ejemplo. Voltaria, sus productos, precios y condiciones son inventados.</p><p>Hecha por <a href="https://learnwithprompts.com/">Learn With Prompts</a></p></footer>
@@ -168,11 +208,24 @@ dialog h2{font-size:31px}
   <button class="boton" type="button" id="pedir">Pedir por WhatsApp</button>
 </dialog>
 
+<dialog id="detalle" aria-labelledby="t-detalle"><header><h2 id="t-detalle"></h2><button class="cerrar" type="button" data-cerrar>Cerrar</button></header><img class="grande" id="d-img" alt=""><p id="d-texto"></p><table><tbody id="d-tabla"></tbody></table><button class="boton" type="button" id="d-agregar"></button></dialog>
+
 <script>
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const cop = (n) => "$" + n.toLocaleString("es-CO");
 const P = { bocina: ["Bocina Trueno 360", 389000], teclado: ["Teclado Pulso", 279000], audifonos: ["Audífonos Silencio", 459000], reloj: ["Reloj Ritmo", 329000], bateria: ["Batería Reserva", 149000] };
-const carro = {}, d = $("#carrito");
+const D = {
+  teclado: ["Ocupa la mitad de un teclado común y deja espacio para el mouse.", [["Teclas", "61, distribución en español"], ["Interruptor", "Mecánico silencioso"], ["Conexión", "USB-C o Bluetooth, tres equipos"], ["Batería", "Seis semanas de uso diario"], ["Sirve con", "Windows, Mac, Android y iPad"], ["Peso", "640 gramos"]]],
+  audifonos: ["Almohadillas suaves, diadema ajustable y un botón para oír lo que pasa afuera.", [["Ruido", "Cancelación activa con tres niveles"], ["Batería", "38 horas, 26 con cancelación"], ["Carga rápida", "10 minutos dan 4 horas"], ["Micrófonos", "Cuatro, para llamadas en la calle"], ["Repuestos", "Almohadillas a $39.000"], ["Peso", "255 gramos"]]],
+  reloj: ["Pantalla que se lee al sol y una rueda para manejarlo con guantes.", [["Pantalla", "1,8 pulgadas, siempre encendida"], ["Batería", "7 días"], ["Mide", "Pasos, pulso, sueño y recorridos por GPS"], ["Agua", "Hasta 50 metros, sirve para nadar"], ["Sirve con", "Android 9 e iPhone con iOS 15 o más nuevos"], ["Correa", "Se cambia sin herramientas"]]],
+  bateria: ["El cable viene pegado, así no se queda en la casa.", [["Capacidad", "15.000 mAh"], ["Potencia", "30 W, también carga portátiles livianos"], ["Salidas", "Cable USB-C y un puerto USB-A"], ["Se recarga en", "2 horas y 15 minutos"], ["Avión", "Permitida en equipaje de mano"], ["Peso", "310 gramos"]]],
+};
+const carro = {}, d = $("#carrito"), dd = $("#detalle");
+function detalle(k) {
+  $("#t-detalle").textContent = P[k][0]; $("#d-img").src = k + ".webp"; $("#d-texto").textContent = D[k][0];
+  $("#d-tabla").innerHTML = D[k][1].map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("");
+  $("#d-agregar").textContent = `Agregar por ${cop(P[k][1])}`; $("#d-agregar").dataset.agregar = k; dd.showModal(); dd.scrollTop = 0;
+}
 function pintar() {
   const k = Object.keys(carro), n = k.reduce((s, i) => s + carro[i], 0);
   $("[data-cuenta]").textContent = n;
@@ -182,16 +235,17 @@ function pintar() {
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.agregar) { carro[b.dataset.agregar] = (carro[b.dataset.agregar] || 0) + 1; pintar(); d.showModal(); }
+  if (b.dataset.agregar) { carro[b.dataset.agregar] = (carro[b.dataset.agregar] || 0) + 1; pintar(); dd.close(); d.showModal(); }
+  if (b.dataset.detalle) detalle(b.dataset.detalle);
   if (b.dataset.n) { const i = b.dataset.n; carro[i] += +b.dataset.s; if (carro[i] < 1) delete carro[i]; pintar(); }
   if ("ver" in b.dataset) d.showModal();
-  if ("cerrar" in b.dataset) d.close();
+  if ("cerrar" in b.dataset) b.closest("dialog").close();
   if ("uso" in b.dataset) {
     $$("[data-uso]").forEach((x) => x.setAttribute("aria-pressed", x === b));
     $$(".ficha").forEach((f) => f.classList.toggle("lejos", !!b.dataset.uso && !f.dataset.usos.split(" ").includes(b.dataset.uso)));
   }
 });
-d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+[d, dd].forEach((x) => x.addEventListener("click", (e) => { if (e.target === x) x.close(); }));
 $("#pedir").onclick = () => {
   $("#aviso").textContent = "Hola, quiero pedir:\n" + Object.keys(carro).map((i) => `${carro[i]} × ${P[i][0]}`).join("\n") + `\nTotal: ${$("#total").textContent}\n\nEn tu web real, este mensaje llega a tu WhatsApp. Aquí no se envió nada.`;
   $("#aviso").hidden = false;
